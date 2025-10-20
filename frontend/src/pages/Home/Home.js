@@ -1,22 +1,14 @@
-import { useEffect, useState } from "react";
+import { Banner } from "./Banner";
+import { BurgerFeature } from "./BurgerFeature";
+import { MenuBlock } from "./MenuBlock";
 
 export const HomePage = () => {
-  const [users, setUsers] = useState([]);
-
-  useEffect(() => {
-    fetch("http://localhost:5000/users")
-      .then((res) => res.json())
-      .then((data) => setUsers(data));
-  }, []);
 
   return (
-    <div>
-      <h2>Danh sách người dùng</h2>
-      <ul>
-        {users.map((u) => (
-          <li key={u.id}>{u.name} - {u.age} tuổi</li>
-        ))}
-      </ul>
-    </div>
+    <>
+      <Banner />
+      <MenuBlock />
+      <BurgerFeature />
+    </>
   );
 }

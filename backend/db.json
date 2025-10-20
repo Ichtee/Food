@@ -1,60 +1,146 @@
 {
   "users": [
     {
-      "id": 1,
-      "name": "An",
-      "age": 20
+      "id": "u1",
+      "fullName": "Admin FastFood",
+      "email": "admin@fastfood.com",
+      "password": "123456",
+      "phone": "0909123456",
+      "address": "123 Lê Lợi, TP.HCM",
+      "role": "admin",
+      "imageURL": "/img/admin.jpg",
+      "status": true,
+      "dateOfBirth": "1990-05-10",
+      "gender": "Male",
+      "otpList": [
+        {
+          "id": "otp1",
+          "otpCode": "473829",
+          "createdAt": "2025-10-20T10:00:00",
+          "expiresAt": "2025-10-20T10:05:00",
+          "isUsed": false
+        }
+      ]
     },
     {
-      "id": 2,
-      "name": "Bình",
-      "age": 22
+      "id": "u2",
+      "fullName": "Nguyễn Thị Bích",
+      "email": "bich@gmail.com",
+      "password": "123456",
+      "phone": "0909555666",
+      "address": "45 Nguyễn Trãi, Hà Nội",
+      "role": "user",
+      "imageURL": "/img/user1.jpg",
+      "status": true,
+      "dateOfBirth": "1998-03-22",
+      "gender": "Female",
+      "otpList": []
     }
   ],
+
+  "categories": [
+    {
+      "id": "c1",
+      "name": "Burger",
+      "description": "Các loại burger ngon miệng",
+      "imageURL": "/img/cate-burger.jpg",
+      "status": true
+    },
+    {
+      "id": "c2",
+      "name": "Pizza",
+      "description": "Pizza thơm ngon, nóng hổi",
+      "imageURL": "/img/cate-pizza.jpg",
+      "status": true
+    },
+    {
+      "id": "c3",
+      "name": "Drink",
+      "description": "Nước uống giải khát",
+      "imageURL": "/img/cate-drink.jpg",
+      "status": true
+    }
+  ],
+
   "products": [
     {
-      "id": 1,
-      "title": "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops",
-      "price": 109.95,
-      "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg"
+      "id": "p1",
+      "name": "Cheese Burger",
+      "price": 55000,
+      "quantity": 50,
+      "imageURL": "/img/burger1.jpg",
+      "description": "Burger bò phô mai béo ngậy.",
+      "categoryId": "c1",
+      "categoryName": "Burger",
+      "status": true
     },
     {
-      "id": 2,
-      "title": "Mens Casual Premium Slim Fit T-Shirts ",
-      "price": 22.3,
-      "image": "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg"
+      "id": "p2",
+      "name": "Hawaiian Pizza",
+      "price": 120000,
+      "quantity": 30,
+      "imageURL": "/img/pizza1.jpg",
+      "description": "Pizza dứa và thịt nguội đậm vị.",
+      "categoryId": "c2",
+      "categoryName": "Pizza",
+      "status": true
     },
     {
-      "id": 3,
-      "title": "Mens Cotton Jacket",
-      "price": 55.99,
-      "image": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg"
-    },
-    {
-      "id": 4,
-      "title": "Mens Casual Slim Fit",
-      "price": 15.99,
-      "image": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_.jpg"
+      "id": "p3",
+      "name": "Coca-Cola",
+      "price": 15000,
+      "quantity": 100,
+      "imageURL": "/img/coke.jpg",
+      "description": "Thức uống có gas truyền thống.",
+      "categoryId": "c3",
+      "categoryName": "Drink",
+      "status": true
     }
   ],
-  "books": [
+
+  "carts": [
     {
-      "id": 3,
-      "title": "Cuốn sách 03",
-      "price": 299000,
-      "author": "Le Van C"
-    },
+      "id": "cart1",
+      "user_id": "u2",
+      "products": [
+        {
+          "product_id": "p1",
+          "quantity": 2
+        },
+        {
+          "product_id": "p3",
+          "quantity": 3
+        }
+      ],
+      "createdAt": "2025-10-20T10:00:00"
+    }
+  ],
+
+  "orders": [
     {
-      "id": 4,
-      "title": "Cuốn sách 04",
-      "price": 89000,
-      "author": "Le Van D"
-    },
-    {
-      "title": "Cuốn sách 05",
-      "price": 89000,
-      "author": "Le Van E",
-      "id": 5
+      "id": "o1",
+      "cart_id": "cart1",
+      "user_id": "u2",
+      "userInfo": {
+        "fullName": "Nguyễn Thị Bích",
+        "phone": "0909555666",
+        "address": "45 Nguyễn Trãi, Hà Nội"
+      },
+      "products": [
+        {
+          "product_id": "p1",
+          "price": 55000,
+          "quantity": 2
+        },
+        {
+          "product_id": "p3",
+          "price": 15000,
+          "quantity": 3
+        }
+      ],
+      "totalAmount": 155000,
+      "status": "pending",
+      "createdAt": "2025-10-20T10:30:00"
     }
   ]
 }
