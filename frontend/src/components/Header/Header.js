@@ -40,7 +40,7 @@ export const Header = () => {
                 <div className="site-navigation">
                   <div className="site-branding">
                     <a href="/">
-                      <img src="assets/images/logo/logo15.png" alt="Site Logo" style={{maxWidth: "65%"}}/>
+                      <img src="/assets/images/logo/logo15.png" alt="Site Logo" style={{maxWidth: "65%"}}/>
                     </a>
                   </div>
                   <div className="header-right-area">
@@ -56,7 +56,7 @@ export const Header = () => {
                                     <div
                                       className="megamenu-bg-right bg-image"
                                       style={{
-                                        backgroundImage: "url('assets/images/bg/bg-food.jpg')",
+                                        backgroundImage: "url('/assets/images/bg/bg-food.jpg')",
                                         backgroundSize: "cover",
                                         backgroundPosition: "center",
                                       }}
@@ -79,7 +79,7 @@ export const Header = () => {
                                                         catProducts.map((p) => (
                                                           <li key={p.id}>
                                                             <Link
-                                                              to={`/product/${p.id}`}
+                                                              to={`/menu/${p.id}`}
                                                               className={activeItem === p.id ? "active" : ""}
                                                               onClick={() => setActiveItem(p.id)}
                                                             >

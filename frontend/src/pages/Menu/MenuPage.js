@@ -1,22 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import OwlCarousel from "react-owl-carousel";
 
 export const MenuPage = () => {
-  const options = {
-    loop: true,
-    margin: 30,
-    nav: false,
-    dots: false,
-    autoplay: true,
-    autoplayTimeout: 5000,
-    smartSpeed: 700,
-    responsive: {
-      0: { items: 1 },
-      576: { items: 2 },
-      992: { items: 3 },
-    },
-  };
 
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
@@ -99,7 +84,7 @@ export const MenuPage = () => {
                           </div>
                           <div class="food-info">
                             <h3 className="food-title">
-                              <Link to={`/product/${product.id}`}>{product.name}</Link>
+                              <Link to={`/menu/${product.id}`}>{product.name}</Link>
                             </h3>
                             <p style={{
                               height: "50px", display: "-webkit-box",

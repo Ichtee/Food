@@ -4,13 +4,13 @@ export const Footer = () => {
       <footer className="site-footer footer-style-twelve ptb-100">
         <div className="element-group">
           <div className="element one">
-            <img src="assets/images/element/element2.2.png" alt="Element" />
+            <img src="/assets/images/element/element2.2.png" alt="Element" />
           </div>
           <div className="element two">
-            <img src="assets/images/element/element-footer6.png" alt="Element" />
+            <img src="/assets/images/element/element-footer6.png" alt="Element" />
           </div>
           <div className="element three">
-            <img src="assets/images/element/element-footer7.png" alt="Element" />
+            <img src="/assets/images/element/element-footer7.png" alt="Element" />
           </div>
         </div>
         <div className="container">
@@ -18,7 +18,7 @@ export const Footer = () => {
             <div className="col-12">
               <div className="site-footer-content text-center">
                 <div className="footer-logo">
-                  <a href="index.html"><img src="assets/images/logo/footer-logo17.png" alt="Logoo" /></a>
+                  <a href="index.html"><img src="/assets/images/logo/footer-logo17.png" alt="Logoo" /></a>
                 </div>
                 <div className="subscribe-form">
                   <form className="dv-form" id="mc-form"

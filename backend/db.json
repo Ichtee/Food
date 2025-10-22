@@ -173,6 +173,78 @@
       "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
       "description": "Creamy mashed potatoes with butter and herbs.",
       "categoryId": "c4"
+    },
+    {
+      "id": "p13",
+      "name": "Mashed Potatoes",
+      "price": 45000,
+      "quantity": 80,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Creamy mashed potatoes with butter and herbs.",
+      "categoryId": "c1"
+    },
+    {
+      "id": "p14",
+      "name": "Mashed Potatoes",
+      "price": 45000,
+      "quantity": 80,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Creamy mashed potatoes with butter and herbs.",
+      "categoryId": "c1"
+    },
+    {
+      "id": "p15",
+      "name": "Mashed Potatoes",
+      "price": 45000,
+      "quantity": 80,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Creamy mashed potatoes with butter and herbs.",
+      "categoryId": "c1"
+    },
+    {
+      "id": "p16",
+      "name": "Mashed Potatoes",
+      "price": 45000,
+      "quantity": 80,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Creamy mashed potatoes with butter and herbs.",
+      "categoryId": "c2"
+    },
+    {
+      "id": "p17",
+      "name": "Mashed Potatoes",
+      "price": 45000,
+      "quantity": 80,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Creamy mashed potatoes with butter and herbs.",
+      "categoryId": "c2"
+    },
+    {
+      "id": "p18",
+      "name": "Mashed Potatoes",
+      "price": 45000,
+      "quantity": 80,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Creamy mashed potatoes with butter and herbs.",
+      "categoryId": "c2"
+    },
+    {
+      "id": "p19",
+      "name": "Mashed Potatoes",
+      "price": 45000,
+      "quantity": 80,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Creamy mashed potatoes with butter and herbs.",
+      "categoryId": "c3"
+    },
+    {
+      "id": "p20",
+      "name": "Mashed Potatoes",
+      "price": 45000,
+      "quantity": 80,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Creamy mashed potatoes with butter and herbs.",
+      "categoryId": "c3"
     }
   ],
 
