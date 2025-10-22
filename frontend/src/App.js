@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { HomePage } from "./pages/Home/Home";
 import { LayoutDefault } from "./layouts/LayoutDefault";
 import { Error404Page } from "./pages/Error/Error404";
+import { MenuPage } from "./pages/Menu/MenuPage";
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
         <Routes>
           <Route element={<LayoutDefault />}>
             <Route path="/" element={<HomePage />} />
+            <Route path="menu" element={<MenuPage />} />
           </Route>
           <Route path="*" element={<Error404Page />} />
         </Routes>

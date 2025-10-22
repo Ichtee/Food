@@ -1,4 +1,35 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
 export const Header = () => {
+  const [categories, setCategories] = useState([]);
+  const [products, setProducts] = useState([]);
+  const [activeItem, setActiveItem] = useState(null);
+
+  // Gọi API khi component mount
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [catRes, prodRes] = await Promise.all([
+          fetch("http://localhost:5000/categories"),
+          fetch("http://localhost:5000/products"),
+        ]);
+
+        const [catData, prodData] = await Promise.all([
+          catRes.json(),
+          prodRes.json(),
+        ]);
+
+        setCategories(catData);
+        setProducts(prodData);
+      } catch (error) {
+        console.error("Lỗi khi tải dữ liệu:", error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
   return (
     <>
       <header className="site-header header-style-thirteen intro-element header-absolute" style={{ backgroundColor: "#181818", position: "sticky" }}>
@@ -9,7 +40,7 @@ export const Header = () => {
                 <div className="site-navigation">
                   <div className="site-branding">
                     <a href="/">
-                      <img src="assets/images/logo/logo15.png" alt="Site Logo" />
+                      <img src="assets/images/logo/logo15.png" alt="Site Logo" style={{maxWidth: "65%"}}/>
                     </a>
                   </div>
                   <div className="header-right-area">
@@ -17,141 +48,55 @@ export const Header = () => {
                       <div className="menu-wrapper">
                         <div className="menu-content">
                           <ul className="mainmenu" style={{ display: "flex", justifyContent: "center", gap: "30px" }}>
-                            <li><a href="/">Home</a></li>
                             <li className="megamenu">
                               <a href="/menu">Menu</a>
                               <ul className="sub-menu megamenu-main style-two">
                                 <li>
                                   <div className="megamenu-wrapper">
-                                    <div className="megamenu-bg-right bg-image"
-                                      style={{ backgroundImage: "url('assets/images/bg/bg-food.jpg')" }}>
-                                    </div>
+                                    <div
+                                      className="megamenu-bg-right bg-image"
+                                      style={{
+                                        backgroundImage: "url('assets/images/bg/bg-food.jpg')",
+                                        backgroundSize: "cover",
+                                        backgroundPosition: "center",
+                                      }}
+                                    ></div>
+
                                     <div className="container megamenu-container">
                                       <div className="row">
+                                        {/* Bên trái: các danh mục */}
                                         <div className="col-lg-7">
                                           <div className="row">
-                                            <div
-                                              className="col-lg-4 megamenu-column">
-                                              <div
-                                                className="megamenu-column-inner">
-                                                <h3
-                                                  className="megamenu-heading">
-                                                  Burger</h3>
-                                                <ul className="custom-megamenu">
-                                                  <li><a
-                                                    href="#0">Beef</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Chicken</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Fish</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Seafoods</a>
-                                                  </li>
-                                                  <li><a href="#0">Kids
-                                                    Meal</a></li>
-                                                  <li><a
-                                                    href="#0">Breakfast</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Buffalo</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Spicy</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Pizza</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Italian</a>
-                                                  </li>
-                                                  <li><a href="#0">New</a>
-                                                  </li>
-                                                </ul>
-                                              </div>
-                                            </div>
-                                            <div
-                                              className="col-lg-4 megamenu-column">
-                                              <div
-                                                className="megamenu-column-inner">
-                                                <h3
-                                                  className="megamenu-heading">
-                                                  Pizza & Pasta</h3>
-                                                <ul className="custom-megamenu">
-                                                  <li><a
-                                                    href="#0">Beef</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Chicken</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Fish</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Seafoods</a>
-                                                  </li>
-                                                  <li><a href="#0">Kids
-                                                    Meal</a></li>
-                                                  <li><a
-                                                    href="#0">Breakfast</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Buffalo</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Spicy</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Pizza</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Italian</a>
-                                                  </li>
-                                                  <li><a href="#0">New</a>
-                                                  </li>
-                                                </ul>
-                                              </div>
-                                            </div>
-                                            <div
-                                              className="col-lg-4 megamenu-column">
-                                              <div
-                                                className="megamenu-column-inner">
-                                                <h3
-                                                  className="megamenu-heading">
-                                                  Salads</h3>
-                                                <ul className="custom-megamenu">
-                                                  <li><a href="#0">Greek
-                                                    Salads</a></li>
-                                                  <li><a href="#0">Cheese
-                                                    Salads</a></li>
-                                                  <li><a href="#0">Cezar
-                                                    Salads</a></li>
-                                                  <li><a href="#0">Mexican
-                                                    Salads</a></li>
-                                                </ul>
-                                              </div>
-                                              <div
-                                                className="megamenu-column-inner">
-                                                <h3
-                                                  className="megamenu-heading">
-                                                  Sides</h3>
-                                                <ul className="custom-megamenu">
-                                                  <li><a href="#0">Farm
-                                                    Fries</a></li>
-                                                  <li><a
-                                                    href="#0">Beef</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Chicken</a>
-                                                  </li>
-                                                  <li><a
-                                                    href="#0">Fish</a>
-                                                  </li>
-                                                </ul>
-                                              </div>
-                                            </div>
+                                            {categories.map((cat) => {
+                                              const catProducts = products.filter((p) => p.categoryId === cat.id);
+
+                                              return (
+                                                <div key={cat.id} className="col-lg-3 megamenu-column">
+                                                  <div className="megamenu-column-inner">
+                                                    <h3 className="megamenu-heading">{cat.name}</h3>
+                                                    <ul className="custom-megamenu" style={{paddingBottom: "50px"}}>
+                                                      {catProducts.length > 0 ? (
+                                                        catProducts.map((p) => (
+                                                          <li key={p.id}>
+                                                            <Link
+                                                              to={`/product/${p.id}`}
+                                                              className={activeItem === p.id ? "active" : ""}
+                                                              onClick={() => setActiveItem(p.id)}
+                                                            >
+                                                              {p.name}
+                                                            </Link>
+                                                          </li>
+                                                        ))
+                                                      ) : (
+                                                        <li>
+                                                          <span className="text-muted">No products</span>
+                                                        </li>
+                                                      )}
+                                                    </ul>
+                                                  </div>
+                                                </div>
+                                              );
+                                            })}
                                           </div>
                                         </div>
                                       </div>
@@ -159,6 +104,7 @@ export const Header = () => {
                                   </div>
                                 </li>
                               </ul>
+
                             </li>
                             <li><a href="/about">About</a></li>
                             <li><a href="/contact">Contact</a></li>
@@ -245,10 +191,10 @@ export const Header = () => {
                       <a href="#">
                         <span className="icon-user"></span>
                       </a>
-                      
-                      <div className="cart-list" style={{width: "150px", padding: "20px 20px 10px 0", margin: "0"}}>
-                        <div className="cart-item" style={{padding: "0", margin: "0", border: "0"}}>
-                          <ul className="user-menu" style={{listStyle: "none", display: "flex", gap: "20px", flexDirection: "column"}}>
+
+                      <div className="cart-list" style={{ width: "150px", padding: "20px 20px 10px 0", margin: "0" }}>
+                        <div className="cart-item" style={{ padding: "0", margin: "0", border: "0" }}>
+                          <ul className="user-menu" style={{ listStyle: "none", display: "flex", gap: "20px", flexDirection: "column" }}>
                             <li><a href="/login">Login</a></li>
                             <li><a href="/register">Register</a></li>
                             <li><a href="/profile">Profile</a></li>

@@ -8,7 +8,7 @@
       "phone": "0909123456",
       "address": "123 Lê Lợi, TP.HCM",
       "role": "admin",
-      "imageURL": "/img/admin.jpg",
+      "image": "/img/admin.jpg",
       "status": true,
       "dateOfBirth": "1990-05-10",
       "gender": "Male",
@@ -30,7 +30,7 @@
       "phone": "0909555666",
       "address": "45 Nguyễn Trãi, Hà Nội",
       "role": "user",
-      "imageURL": "/img/user1.jpg",
+      "image": "/img/user1.jpg",
       "status": true,
       "dateOfBirth": "1998-03-22",
       "gender": "Female",
@@ -42,59 +42,137 @@
     {
       "id": "c1",
       "name": "Burger",
-      "description": "Các loại burger ngon miệng",
-      "imageURL": "/img/cate-burger.jpg",
-      "status": true
+      "description": "Juicy, flavorful burgers made with premium ingredients and freshly baked buns. Each burger is crafted to perfection for a satisfying meal.",
+      "image": "icon-fast-food"
     },
     {
       "id": "c2",
-      "name": "Pizza",
-      "description": "Pizza thơm ngon, nóng hổi",
-      "imageURL": "/img/cate-pizza.jpg",
-      "status": true
+      "name": "Drinks",
+      "description": "Refreshing beverages to complement your meal — from soft drinks and juices to coffee and milkshakes.",
+      "image": "icon-soda"
     },
     {
       "id": "c3",
-      "name": "Drink",
-      "description": "Nước uống giải khát",
-      "imageURL": "/img/cate-drink.jpg",
-      "status": true
+      "name": "Salad",
+      "description": "Fresh and healthy salads made with crisp vegetables, tasty dressings, and a touch of creativity. Perfect for a light and nutritious choice.",
+      "image": "icon-salad"
+    },
+    {
+      "id": "c4",
+      "name": "Sides",
+      "description": "Delicious side dishes to pair with your main course — fries, onion rings, mashed potatoes, and more.",
+      "image": "icon-french-fries"
     }
   ],
 
   "products": [
     {
       "id": "p1",
-      "name": "Cheese Burger",
-      "price": 55000,
+      "name": "Classic Beef",
+      "price": 89000,
       "quantity": 50,
-      "imageURL": "/img/burger1.jpg",
-      "description": "Burger bò phô mai béo ngậy.",
-      "categoryId": "c1",
-      "categoryName": "Burger",
-      "status": true
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "A juicy beef patty with fresh lettuce, tomato, and cheese in a toasted bun.",
+      "categoryId": "c1"
     },
     {
       "id": "p2",
-      "name": "Hawaiian Pizza",
-      "price": 120000,
-      "quantity": 30,
-      "imageURL": "/img/pizza1.jpg",
-      "description": "Pizza dứa và thịt nguội đậm vị.",
-      "categoryId": "c2",
-      "categoryName": "Pizza",
-      "status": true
+      "name": "Cheese Bacon",
+      "price": 109000,
+      "quantity": 40,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Beef burger topped with crispy bacon and melted cheddar cheese.",
+      "categoryId": "c1"
     },
     {
       "id": "p3",
+      "name": "Spicy Chicken",
+      "price": 99000,
+      "quantity": 60,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Crispy fried chicken fillet with spicy mayo and fresh lettuce.",
+      "categoryId": "c1"
+    },
+    {
+      "id": "p4",
       "name": "Coca-Cola",
-      "price": 15000,
+      "price": 25000,
+      "quantity": 200,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Classic refreshing Coca-Cola served chilled.",
+      "categoryId": "c2"
+    },
+    {
+      "id": "p5",
+      "name": "Orange Juice",
+      "price": 35000,
+      "quantity": 120,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Freshly squeezed orange juice full of vitamin C.",
+      "categoryId": "c2"
+    },
+    {
+      "id": "p6",
+      "name": "Iced Coffee Latte",
+      "price": 45000,
+      "quantity": 90,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Smooth iced latte made with rich espresso and milk.",
+      "categoryId": "c2"
+    },
+    {
+      "id": "p7",
+      "name": "Caesar Salad",
+      "price": 69000,
+      "quantity": 35,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Classic Caesar salad with crisp romaine, croutons, and Parmesan cheese.",
+      "categoryId": "c3"
+    },
+    {
+      "id": "p8",
+      "name": "Greek Salad",
+      "price": 72000,
+      "quantity": 30,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "A refreshing mix of cucumber, tomato, feta cheese, and olives.",
+      "categoryId": "c3"
+    },
+    {
+      "id": "p9",
+      "name": "Fruit Salad",
+      "price": 55000,
+      "quantity": 45,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Seasonal mixed fruits served with yogurt dressing.",
+      "categoryId": "c3"
+    },
+    {
+      "id": "p10",
+      "name": "French Fries",
+      "price": 39000,
+      "quantity": 150,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Golden crispy fries seasoned with a pinch of salt.",
+      "categoryId": "c4"
+    },
+    {
+      "id": "p11",
+      "name": "Onion Rings",
+      "price": 42000,
       "quantity": 100,
-      "imageURL": "/img/coke.jpg",
-      "description": "Thức uống có gas truyền thống.",
-      "categoryId": "c3",
-      "categoryName": "Drink",
-      "status": true
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Crispy onion rings with a crunchy coating, served with ketchup.",
+      "categoryId": "c4"
+    },
+    {
+      "id": "p12",
+      "name": "Mashed Potatoes",
+      "price": 45000,
+      "quantity": 80,
+      "image": "https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/burger/burger1.png",
+      "description": "Creamy mashed potatoes with butter and herbs.",
+      "categoryId": "c4"
     }
   ],
 

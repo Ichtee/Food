@@ -2,7 +2,7 @@ export const Error404Page = () => {
   return (
     <>
       <div className="error-page-block section-block ptb-100 bg-image bg-overlay"
-        style={{ backgroundImage: "url('assets/images/bg/error-bg.jpg')" }}>
+        style={{ backgroundImage: "url('https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/bg/error-bg.jpg')" }}>
 
         <div className="copyright-text text-center">
           <p>© 2025 <span>Deliciousa Restaurants</span> All Rights Reserved</p>
