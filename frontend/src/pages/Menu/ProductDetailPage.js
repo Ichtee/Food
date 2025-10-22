@@ -1,18 +1,33 @@
 import { useEffect, useState } from "react";
 import { SlideFood } from "../Food/SlideFood";
+import { useParams } from "react-router-dom";
 
 export const ProductDetailPage = () => {
 
   const [products, setProducts] = useState([]);
+  const [productDetail, setProductDetail] = useState([]);
+  const productId = useParams().id;
+
+  useEffect(() => {
+    const fetchProductDetail = async () => {
+      const res = await fetch(`http://localhost:5000/products?id=${productId}`);
+      const data = await res.json();
+      setProductDetail(data[0]);
+    };
+    fetchProductDetail();
+  }, [productId]);
 
   useEffect(() => {
     const fetchProducts = async () => {
       const res = await fetch("http://localhost:5000/products");
       const data = await res.json();
-      setProducts(data);
+      // Lọc bỏ sản phẩm hiện tại
+      const filteredData = data.filter((food) => food.id !== productId && food.categoryId === productDetail.categoryId);
+
+      setProducts(filteredData);
     };
     fetchProducts();
-  }, []);
+  }, [productId, productDetail]);
 
   return (
     <>
@@ -24,7 +39,7 @@ export const ProductDetailPage = () => {
                 <div className="single-slider-item">
                   <ul className="food-detail-slide ">
                     <li className="item">
-                      <img src="https://thuc-pham-nha-hang.daca.vn/deliciousa/assets/images/foodmenu/single/two/single.png" alt="img" />
+                      <img src={productDetail.image} alt="img" />
                     </li>
                   </ul>
                 </div>
@@ -32,23 +47,14 @@ export const ProductDetailPage = () => {
               <div className="col-lg-5">
                 <div className="single-food-content-area">
                   <div className="single-food-header">
-                    <h3 className="food-title">Veggie Burger</h3>
-                    <div className="food-price">14.<sup>00€</sup></div>
+                    <h3 className="food-title">{productDetail.name}</h3>
+                    <div className="food-price">{productDetail.price}</div>
                   </div>
+                  <p>{productDetail.description}</p>
                   <div className="food-item-info">
                     <div className="food-price-and-status">
-                      <div className="food-rating">
-                        <div className="rating">
-                          <span className="yellow icon-star-full"></span>
-                          <span className="yellow icon-star-full"></span>
-                          <span className="yellow icon-star-full"></span>
-                          <span className="yellow icon-star-full"></span>
-                          <span className="icon-star-full"></span>
-                        </div>
-                        <a href="#">4 Reviews</a>
-                      </div>
                       <div className="food-status">
-                        Available In Stocks
+                        {productDetail.quantity} Available In Stocks
                       </div>
                     </div>
                     <form action="#">
@@ -62,19 +68,6 @@ export const ProductDetailPage = () => {
                         <div className="share-and-whishlist">
                           <a className="add-to-cart" href="#"><span
                             className="fas fa-shopping-cart"></span></a>
-                          <a className="add-to-whishlist" href="#"><span
-                            className="fas fa-heart"></span></a>
-                          <div className="food-share">
-                            <div className="share-link">
-                              <a href="#"><span className="fas fa-share-alt"></span></a>
-                              <ul className="share-list">
-                                <li><a href="#"><i className="fab fa-facebook-f"></i></a></li>
-                                <li><a href="#"><i className="fab fa-twitter"></i></a></li>
-                                <li><a href="#"><i className="fab fa-google-plus-g"></i></a>
-                                </li>
-                              </ul>
-                            </div>
-                          </div>
                         </div>
                       </div>
                     </form>
@@ -135,7 +128,13 @@ export const ProductDetailPage = () => {
             </div>
           </div>
         </div>
-
+        <div className="row">
+          <div className="col-12">
+            <div className="section-title section-default text-center">
+              <h2 className="title-main">May You Like Also <span>Products</span></h2>
+            </div>
+          </div>
+        </div>
         <SlideFood products={products} />
       </div>
     </>
