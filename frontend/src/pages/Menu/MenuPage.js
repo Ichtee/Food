@@ -79,8 +79,10 @@ export const MenuPage = () => {
                     products.map((product) => (
                       <div class="col-lg-4 col-md-6" key={product.id} style={{ marginBottom: "80px" }}>
                         <div class="food-grid-item grid-style-one">
-                          <div class="food-thumb">
-                            <img src={product.image} alt="Food" />
+                          <div class="food-thumb" style={{height: "300px"}}>
+                            <img src={product.image} alt="Food" 
+                            style={{width: "100%", height: "100%", objectFit: "cover", borderRadius: "10px"}}
+                            />
                           </div>
                           <div class="food-info">
                             <h3 className="food-title">

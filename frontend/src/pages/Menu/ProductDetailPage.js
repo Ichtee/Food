@@ -31,7 +31,7 @@ export const ProductDetailPage = () => {
 
   return (
     <>
-      <div className="food-single-block style-two" style={{ paddingBottom: "200px" }}>
+      <div className="food-single-block style-two" style={{overflowX: "hidden"}}>
         <div className="single-food-details bg-white-smoke ptb-100">
           <div className="container">
             <div className="row align-items-center">
@@ -39,7 +39,7 @@ export const ProductDetailPage = () => {
                 <div className="single-slider-item">
                   <ul className="food-detail-slide ">
                     <li className="item">
-                      <img src={productDetail.image} alt="img" />
+                      <img src={productDetail.image} alt="img" style={{borderRadius: "10px", width: "500px", height: "500px", objectFit: "contain"}}/>
                     </li>
                   </ul>
                 </div>

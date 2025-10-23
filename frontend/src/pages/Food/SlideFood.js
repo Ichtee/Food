@@ -27,11 +27,11 @@ export const SlideFood = ({products}) => {
             {products.map((product) => (
               <div key={product.id} style={{ padding: "10px" }}>
                 <div className="food-grid-item grid-style-one">
-                  <div className="food-thumb">
+                  <div className="food-thumb" style={{height: "300px"}}>
                     <img
                       src={product.image}
                       alt={product.name}
-                      style={{ width: "100%", borderRadius: "10px" }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "10px" }}
                     />
                   </div>
                   <div className="food-info text-center mt-3">
