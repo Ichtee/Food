@@ -2,9 +2,11 @@ import { Link } from "react-router-dom";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { addToWishlist } from "../../utils/wishlistCookie";
+import { useWishlist } from "../../context/WishlistContext";
 
 export const SlideFood = ({ products }) => {
+  const { addItem } = useWishlist();
+
   const sliderSettings = {
     dots: false,
     arrows: false,
@@ -21,7 +23,7 @@ export const SlideFood = ({ products }) => {
   };
 
   const handleAddWishlist = (product) => {
-    addToWishlist(product);
+    addItem(product);
     alert(`Đã thêm "${product.name}" vào giỏ hàng`);
   };
 

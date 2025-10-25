@@ -8,19 +8,24 @@ export const getWishlist = () => {
   return wishlist ? JSON.parse(wishlist) : [];
 };
 
-// Lưu danh sách yêu thích vào cookie (7 ngày)
+// Lưu danh sách yêu thích vào cookie (1 ngày)
 export const saveWishlist = (wishlist) => {
-  Cookies.set(WISHLIST_KEY, JSON.stringify(wishlist), { expires: 7 }); // lưu 7 ngày
+  Cookies.set(WISHLIST_KEY, JSON.stringify(wishlist), { expires: 1 }); // lưu 1 ngày
 };
 
 // Thêm sản phẩm vào danh sách yêu thích
 export const addToWishlist = (product) => {
   const wishlist = getWishlist();
   const exists = wishlist.find((item) => item.id === product.id);
-  if (!exists) {
-    wishlist.push(product);
-    saveWishlist(wishlist);
+  if (exists) {
+    // Nếu đã tồn tại → tăng số lượng
+    exists.quantity = (exists.quantity || 1) + 1;
+  } else {
+    // Nếu chưa có → thêm mới với quantity = 1
+    wishlist.push({ ...product, quantity: 1 });
   }
+
+  saveWishlist(wishlist);
 };
 
 // Xóa sản phẩm khỏi danh sách yêu thích

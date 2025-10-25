@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getWishlist, removeFromWishlist } from "../../utils/wishlistCookie";
+import { useWishlist } from "../../context/WishlistContext";
 
 export const Header = () => {
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [activeItem, setActiveItem] = useState(null);
 
-  const [wishlist, setWishlist] = useState([]);
+  const { wishlist, removeItem } = useWishlist();
 
   // Gọi API khi component mount
   useEffect(() => {
@@ -25,19 +25,20 @@ export const Header = () => {
 
         setCategories(catData);
         setProducts(prodData);
-        setWishlist(getWishlist());
       } catch (error) {
         console.error("Lỗi khi tải dữ liệu:", error);
       }
     };
 
     fetchData();
-  }, [wishlist]);
+  }, []);
 
   const handleRemoveWishlist = (food) => {
-    removeFromWishlist(food.id);
+    removeItem(food.id);
     alert(`Đã xoá "${food.name}" khỏi giỏ hàng`);
   };
+
+  const total = wishlist.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
     <>
@@ -138,7 +139,7 @@ export const Header = () => {
                         <span className="icon-paper-bag"></span>
                         <sup>{wishlist.length}</sup>
                       </a>
-                      <div className="cart-list">
+                      <div className="cart-list" style={{maxHeight: "500px", overflow: "scroll", overflowX: "hidden"}}>
                         {wishlist.map((food) => (
                           <div className="cart-item" key={food.id}>
                             <div className="product-thumb">
@@ -147,6 +148,7 @@ export const Header = () => {
 
                             <div className="product-info">
                               <h4 className="title">{food.name}</h4>
+                              <div>x {food.quantity}</div>
                               <div className="price">{food.price}$</div>
                               <div className="icon-closed">
                                 <a href="#"
@@ -161,7 +163,7 @@ export const Header = () => {
                         ))}
 
                         <div className="order-total">
-                          <h4 className="order">Sub Total<span className="amount">14.<sup>00€</sup></span>
+                          <h4 className="order">Total<span className="amount">{total}$</span>
                           </h4>
                         </div>
 

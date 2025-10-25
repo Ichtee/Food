@@ -54,7 +54,7 @@ export const ProductDetailPage = () => {
                   <div className="food-item-info">
                     <div className="food-price-and-status">
                       <div className="food-status">
-                        {productDetail.quantity} Available In Stocks
+                        {productDetail.stock} Available In Stocks
                       </div>
                     </div>
                     <form action="#">
