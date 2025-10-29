@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useWishlist } from "../../context/WishlistContext";
 
 export const MenuPage = () => {
 
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [activeCategory, setActiveCategory] = useState(null);
+  const { addItem } = useWishlist();
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -30,6 +32,11 @@ export const MenuPage = () => {
     if (category.id === activeCategory) return; // không refetch nếu click lại
     setActiveCategory(category.id);
     fetchProducts(category.id);
+  };
+
+  const handleAddWishlist = (product) => {
+    addItem(product);
+    alert(`Đã thêm "${product.name}" vào giỏ hàng`);
   };
 
   return (
@@ -79,9 +86,9 @@ export const MenuPage = () => {
                     products.map((product) => (
                       <div class="col-lg-4 col-md-6" key={product.id} style={{ marginBottom: "80px" }}>
                         <div class="food-grid-item grid-style-one">
-                          <div class="food-thumb" style={{height: "300px"}}>
-                            <img src={product.image} alt="Food" 
-                            style={{width: "100%", height: "100%", objectFit: "cover", borderRadius: "10px"}}
+                          <div class="food-thumb" style={{ height: "300px" }}>
+                            <img src={product.image} alt="Food"
+                              style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "10px" }}
                             />
                           </div>
                           <div class="food-info">
@@ -97,7 +104,12 @@ export const MenuPage = () => {
                             }}>{product.description}</p>
                             <div class="food-price">{product.price}$</div>
                             <div class="food-cart-tools">
-                              <a href="#" class="food-cart btn btn-default">Add to cart</a>
+                              <a href="#" class="food-cart btn btn-default"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  handleAddWishlist(product);
+                                }}
+                              >Add to cart</a>
                               <a href="#" class="add-bookmark"><span
                                 class="icon-heart"></span></a>
                             </div>

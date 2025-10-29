@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
 import { SlideFood } from "../Food/SlideFood";
 import { useParams } from "react-router-dom";
+import { useWishlist } from "../../context/WishlistContext";
 
 export const ProductDetailPage = () => {
 
   const [products, setProducts] = useState([]);
   const [productDetail, setProductDetail] = useState([]);
   const productId = useParams().id;
+
+  const { addItemWithQuantity } = useWishlist();
+  const [quantity, setQuantity] = useState("1");
 
   useEffect(() => {
     const fetchProductDetail = async () => {
@@ -29,9 +33,25 @@ export const ProductDetailPage = () => {
     fetchProducts();
   }, [productId, productDetail]);
 
+  const handleChangeQuantity = (option) => {
+    if (option === "+") {
+      setQuantity(parseInt(quantity) + 1);
+    }
+    else if (option === "-") {
+      if (parseInt(quantity) > 1) {
+        setQuantity(parseInt(quantity) - 1);
+      }
+    }
+  }
+
+  const handleAddFoodWithQuantity = () => {
+    addItemWithQuantity(productDetail, parseInt(quantity));
+    alert("Thêm vào giỏ hàng thành công");
+  }
+
   return (
     <>
-      <div className="food-single-block style-two" style={{overflowX: "hidden"}}>
+      <div className="food-single-block style-two" style={{ overflowX: "hidden" }}>
         <div className="single-food-details bg-white-smoke ptb-100">
           <div className="container">
             <div className="row align-items-center">
@@ -39,7 +59,7 @@ export const ProductDetailPage = () => {
                 <div className="single-slider-item">
                   <ul className="food-detail-slide ">
                     <li className="item">
-                      <img src={productDetail.image} alt="img" style={{borderRadius: "10px", width: "500px", height: "500px", objectFit: "contain"}}/>
+                      <img src={productDetail.image} alt="img" style={{ borderRadius: "10px", width: "500px", height: "500px", objectFit: "contain" }} />
                     </li>
                   </ul>
                 </div>
@@ -59,14 +79,14 @@ export const ProductDetailPage = () => {
                     </div>
                     <form action="#">
                       <div className="food-detail-bottom">
-                        <div className="input-spinner number">
-                          <a href="" className="minus">-</a>
-                          <input id="food-number" type="text" defaultValue="1" />
-                          <a href="" className="plus">+</a>
+                        <div className="input-spinner number" style={{ cursor: "pointer" }}>
+                          <a onClick={() => handleChangeQuantity("-")} className="minus">-</a>
+                          <input id="food-number" type="text" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
+                          <a onClick={() => handleChangeQuantity("+")} className="plus">+</a>
                         </div>
 
-                        <div className="share-and-whishlist">
-                          <a className="add-to-cart" href="#"><span
+                        <div className="share-and-whishlist" style={{ cursor: "pointer" }}>
+                          <a className="add-to-cart" onClick={handleAddFoodWithQuantity}><span
                             className="fas fa-shopping-cart"></span></a>
                         </div>
                       </div>

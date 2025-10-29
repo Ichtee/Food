@@ -139,7 +139,7 @@ export const Header = () => {
                         <span className="icon-paper-bag"></span>
                         <sup>{wishlist.length}</sup>
                       </a>
-                      <div className="cart-list" style={{maxHeight: "500px", overflow: "scroll", overflowX: "hidden"}}>
+                      <div className="cart-list" style={{ maxHeight: "500px", overflow: "scroll", overflowX: "hidden" }}>
                         {wishlist.map((food) => (
                           <div className="cart-item" key={food.id}>
                             <div className="product-thumb">
@@ -148,8 +148,8 @@ export const Header = () => {
 
                             <div className="product-info">
                               <h4 className="title">{food.name}</h4>
-                              <div>x {food.quantity}</div>
-                              <div className="price">{food.price}$</div>
+                              <div>x {food.quantity || 1}</div>
+                              <div className="price">{food.price * food.quantity}$</div>
                               <div className="icon-closed">
                                 <a href="#"
                                   onClick={(e) => {
@@ -168,8 +168,8 @@ export const Header = () => {
                         </div>
 
                         <div className="cart-btn-group">
-                          <a href="cart.html" className="btn btn-default btn-primary">view cart</a>
-                          <a href="checkout.html" className="btn btn-default">Checkout</a>
+                          <a href="/cart" className="btn btn-default btn-primary">view cart</a>
+                          <a href="/checkout" className="btn btn-default">Checkout</a>
                         </div>
                       </div>
                     </div>

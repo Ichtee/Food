@@ -3,7 +3,7 @@ export const BurgerFeature = () => {
   return (
     <>
       <div className="burger-feature-block ptb-100 bg-image"
-        style={{backgroundImage: "url('assets/images/bg/bg-pattent6.jpg')"}}>
+        style={{backgroundImage: "url('assets/images/bg/bg-pattent6.jpg')", marginBottom: "100px"}}>
         <div className="container">
           <div className="row">
             <div className="col-12">

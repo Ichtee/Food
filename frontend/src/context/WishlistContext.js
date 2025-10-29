@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from "react";
-import { getWishlist, addToWishlist, removeFromWishlist } from "../utils/wishlistCookie";
+import { getWishlist, addToWishlist, removeFromWishlist, changeQuantity, addFoodWithQuantity } from "../utils/wishlistCookie";
 
 // Tạo Context
 const WishlistContext = createContext();
@@ -25,8 +25,20 @@ export const WishlistProvider = ({ children }) => {
     setWishlist(getWishlist()); // cập nhật lại state
   };
 
+  // Hàm xóa sản phẩm
+  const changeQuantityItem = (product, option) => {
+    changeQuantity(product, option);
+    setWishlist(getWishlist()); // cập nhật lại state
+  };
+
+  // Thêm sản phẩm với quantity tự chọn
+  const addItemWithQuantity = (product, quantity) => {
+    addFoodWithQuantity(product, quantity);
+    setWishlist(getWishlist()); // cập nhật lại state
+  };
+
   return (
-    <WishlistContext.Provider value={{ wishlist, addItem, removeItem }}>
+    <WishlistContext.Provider value={{ wishlist, addItem, removeItem, changeQuantityItem, addItemWithQuantity }}>
       {children}
     </WishlistContext.Provider>
   );

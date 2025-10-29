@@ -28,6 +28,36 @@ export const addToWishlist = (product) => {
   saveWishlist(wishlist);
 };
 
+// Sửa quantity sản phẩm
+export const addFoodWithQuantity = (product, quantity) => {
+  const wishlist = getWishlist();
+  const exists = wishlist.find((item) => item.id === product.id);
+
+  if (exists) {
+    exists.quantity = exists.quantity + quantity;
+  } else {
+    wishlist.push({ ...product, quantity: quantity || 1 });
+  }
+  saveWishlist(wishlist);
+};
+
+// Sửa quantity sản phẩm
+export const changeQuantity = (product, option) => {
+  const wishlist = getWishlist();
+  const exists = wishlist.find((item) => item.id === product.id);
+
+  if (exists) {
+    if (option === "+") {
+      exists.quantity = (exists.quantity || 1) + 1;
+    }
+    else if (option === "-") {
+      exists.quantity = (exists.quantity || 1) - 1;
+    }
+  }
+
+  saveWishlist(wishlist);
+};
+
 // Xóa sản phẩm khỏi danh sách yêu thích
 export const removeFromWishlist = (id) => {
   const wishlist = getWishlist().filter((item) => item.id !== id);
