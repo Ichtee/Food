@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useWishlist } from '../../context/WishlistContext';
+import { Link } from "react-router-dom";
 
 export const CartPage = () => {
 
@@ -93,7 +94,11 @@ export const CartPage = () => {
                     className="amount">{total + 14 + 10}€</span></h3>
                 </div>
                 <div className="text-center">
-                  <button type="submit" className="btn btn-default">PROCCED TO CHECKOUT</button>
+                  <Link to="/checkout">
+                    <button type="button" className="btn btn-default">
+                      PROCEED TO CHECKOUT
+                    </button>
+                  </Link>
                 </div>
               </div>
             </div>
