@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { useWishlist } from "../../context/WishlistContext";
+import { useCart } from "../../context/CartContext";
 
 export const Header = () => {
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [activeItem, setActiveItem] = useState(null);
 
-  const { wishlist, removeItem } = useWishlist();
+  const { cart, removeItem } = useCart();
 
   // Gọi API khi component mount
   useEffect(() => {
@@ -33,12 +33,12 @@ export const Header = () => {
     fetchData();
   }, []);
 
-  const handleRemoveWishlist = (food) => {
+  const handleRemoveCart = (food) => {
     removeItem(food.id);
     alert(`Đã xoá "${food.name}" khỏi giỏ hàng`);
   };
 
-  const total = wishlist.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
     <>
@@ -137,10 +137,10 @@ export const Header = () => {
                     <div className="header-card-area">
                       <a href="#">
                         <span className="icon-paper-bag"></span>
-                        <sup>{wishlist.length}</sup>
+                        <sup>{cart.length}</sup>
                       </a>
                       <div className="cart-list" style={{ maxHeight: "500px", overflow: "scroll", overflowX: "hidden" }}>
-                        {wishlist.map((food) => (
+                        {cart.map((food) => (
                           <div className="cart-item" key={food.id}>
                             <div className="product-thumb">
                               <img alt="Single product" src={food.image} style={{ borderRadius: "10px" }} />
@@ -154,7 +154,7 @@ export const Header = () => {
                                 <a href="#"
                                   onClick={(e) => {
                                     e.preventDefault();
-                                    handleRemoveWishlist(food);
+                                    handleRemoveCart(food);
                                   }}
                                 ><i className="fas fa-times"></i></a>
                               </div>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { SlideFood } from "../Food/SlideFood";
 import { useParams } from "react-router-dom";
-import { useWishlist } from "../../context/WishlistContext";
+import { useCart } from "../../context/CartContext";
 
 export const ProductDetailPage = () => {
 
@@ -9,7 +9,7 @@ export const ProductDetailPage = () => {
   const [productDetail, setProductDetail] = useState([]);
   const productId = useParams().id;
 
-  const { addItemWithQuantity } = useWishlist();
+  const { addItemWithQuantity } = useCart();
   const [quantity, setQuantity] = useState("1");
 
   useEffect(() => {

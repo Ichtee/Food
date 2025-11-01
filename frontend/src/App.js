@@ -4,14 +4,14 @@ import { LayoutDefault } from "./layouts/LayoutDefault";
 import { Error404Page } from "./pages/Error/Error404";
 import { MenuPage } from "./pages/Menu/MenuPage";
 import { ProductDetailPage } from "./pages/Menu/ProductDetailPage";
-import { WishlistProvider } from "./context/WishlistContext";
+import { CartProvider } from "./context/CartContext";
 import { CartPage } from "./pages/Order/CartPage";
 import { CheckoutPage } from "./pages/Order/CheckoutPage";
 
 function App() {
   return (
     <>
-      <WishlistProvider>
+      <CartProvider>
         <BrowserRouter>
           <Routes>
             <Route element={<LayoutDefault />}>
@@ -24,7 +24,7 @@ function App() {
             <Route path="*" element={<Error404Page />} />
           </Routes>
         </BrowserRouter>
-      </WishlistProvider>
+      </CartProvider>
     </>
   );
 }

@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { useWishlist } from "../../context/WishlistContext";
+import { useCart } from "../../context/CartContext";
 
 export const MenuPage = () => {
 
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [activeCategory, setActiveCategory] = useState(null);
-  const { addItem } = useWishlist();
+  const { addItem } = useCart();
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -34,7 +34,7 @@ export const MenuPage = () => {
     fetchProducts(category.id);
   };
 
-  const handleAddWishlist = (product) => {
+  const handleAddCart = (product) => {
     addItem(product);
     alert(`Đã thêm "${product.name}" vào giỏ hàng`);
   };
@@ -107,7 +107,7 @@ export const MenuPage = () => {
                               <a href="#" class="food-cart btn btn-default"
                                 onClick={(e) => {
                                   e.preventDefault();
-                                  handleAddWishlist(product);
+                                  handleAddCart(product);
                                 }}
                               >Add to cart</a>
                               <a href="#" class="add-bookmark"><span

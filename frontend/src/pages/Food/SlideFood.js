@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { useWishlist } from "../../context/WishlistContext";
+import { useCart } from "../../context/CartContext";
 
 export const SlideFood = ({ products }) => {
-  const { addItem } = useWishlist();
+  const { addItem } = useCart();
 
   const sliderSettings = {
     dots: false,
@@ -22,7 +22,7 @@ export const SlideFood = ({ products }) => {
     ],
   };
 
-  const handleAddWishlist = (product) => {
+  const handleAddCart = (product) => {
     addItem(product);
     alert(`Đã thêm "${product.name}" vào giỏ hàng`);
   };
@@ -63,7 +63,7 @@ export const SlideFood = ({ products }) => {
                       <a href="#" className="food-cart btn btn-default"
                         onClick={(e) => {
                           e.preventDefault();
-                          handleAddWishlist(product);
+                          handleAddCart(product);
                         }}
                       >
                         Add to cart
