@@ -68,7 +68,7 @@
       "id": "p1",
       "name": "Classic Beef",
       "price": 89000,
-      "quantity": 50,
+      "stock": 50,
       "image": "https://www.allrecipes.com/thmb/8fe_5pLNz2eHcpknNhL52fdq5hE=/0x512/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/25473-the-perfect-basic-burger-DDMFS-4x3-56eaba3833fd4a26a82755bcd0be0c54.jpg",
       "description": "A juicy beef patty with fresh lettuce, tomato, and cheese in a toasted bun.",
       "categoryId": "c1"
@@ -77,7 +77,7 @@
       "id": "p2",
       "name": "Cheese Bacon",
       "price": 109000,
-      "quantity": 40,
+      "stock": 40,
       "image": "https://www.sargento.com/assets/Uploads/Recipe/Image/cheddarbaconcheeseburger__FocusFillWyIwLjAwIiwiMC4wMCIsODAwLDQ3OF0_CompressedW10.jpg",
       "description": "Beef burger topped with crispy bacon and melted cheddar cheese.",
       "categoryId": "c1"
@@ -86,7 +86,7 @@
       "id": "p3",
       "name": "Spicy Chicken",
       "price": 99000,
-      "quantity": 60,
+      "stock": 60,
       "image": "https://www.thespruceeats.com/thmb/0owAU6guBi5_VR9Zttiqw7L6iCE=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/spicy-fried-chicken-sandwich-5220981-hero-01-f742363e943f4fc1aff902da3342765a.jpg",
       "description": "Crispy fried chicken fillet with spicy mayo and fresh lettuce.",
       "categoryId": "c1"
@@ -95,7 +95,7 @@
       "id": "p4",
       "name": "Fish Burger",
       "price": 95000,
-      "quantity": 35,
+      "stock": 35,
       "image": "https://www.cookedandloved.com/wp-content/uploads/2023/09/fish-sandwich-recipe-01.jpg",
       "description": "Crispy fish fillet with tartar sauce and melted cheese on a soft bun.",
       "categoryId": "c1"
@@ -104,7 +104,7 @@
       "id": "p5",
       "name": "Shrimp Burger",
       "price": 87000,
-      "quantity": 30,
+      "stock": 30,
       "image": "https://www.thespruceeats.com/thmb/DWtzSvrnd5yW5UA1dPMd8W_AeVg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/shrimp-burgers-4800594-hero-68c49a8421fe425182ab485347007eac.jpg",
       "description": "Juicy shrimp patty with lettuce, tomato, and creamy chili mayo on a soft bun.",
       "categoryId": "c1"
@@ -113,7 +113,7 @@
       "id": "p6",
       "name": "Hawaiian Burger",
       "price": 102000,
-      "quantity": 25,
+      "stock": 25,
       "image": "https://hips.hearstapps.com/thepioneerwoman/wp-content/uploads/2016/03/dsc_1187.jpg?resize=1400:*",
       "description": "Sweet and savory burger with grilled pineapple and teriyaki glaze.",
       "categoryId": "c1"
@@ -122,7 +122,7 @@
       "id": "p7",
       "name": "Mushroom Swiss Burger",
       "price": 115000,
-      "quantity": 20,
+      "stock": 20,
       "image": "https://www.allrecipes.com/thmb/_XMylojK1Asg7YSifv0gFQBbt_k=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/36058-grilled-mushroom-swiss-burgers-VAT-Beauty-4x3-6bb65ec984324211bd5288377e90918e.jpg",
       "description": "Beef patty topped with mushrooms and melted Swiss cheese.",
       "categoryId": "c1"
@@ -131,7 +131,7 @@
       "id": "p8",
       "name": "Double Beef Burger",
       "price": 129000,
-      "quantity": 15,
+      "stock": 15,
       "image": "https://media.istockphoto.com/id/157586054/vi/anh/burger-c%E1%BB%95-%C4%91i%E1%BB%83n-v%E1%BB%9Bi-n%C6%B0%E1%BB%9Bc-s%E1%BB%91t-%C4%91%E1%BA%B7c-bi%E1%BB%87t.jpg?s=612x612&w=0&k=20&c=klP5v7YYli4fIPBFUu4s2mZ_Xd10v0CALvFvIHhXC0s=",
       "description": "Two layers of juicy beef patties with melted cheese and special sauce.",
       "categoryId": "c1"
@@ -140,7 +140,7 @@
       "id": "p9",
       "name": "Coca-Cola",
       "price": 25000,
-      "quantity": 200,
+      "stock": 200,
       "image": "https://www.coca-cola.com/content/dam/onexp/vn/vi/brands/coca-cola/vn-coca-cola.png/width1960.png",
       "description": "Classic refreshing Coca-Cola served chilled.",
       "categoryId": "c2"
@@ -149,7 +149,7 @@
       "id": "p10",
       "name": "Coca-Cola Zero Sugar",
       "price": 25000,
-      "quantity": 180,
+      "stock": 180,
       "image": "https://www.coca-cola.com/content/dam/onexp/vn/vi/brands/coca-cola/vn-coca-cola-zero.png/width1960.png",
       "description": "Cool and fizzy Coca-Cola Zero Sugar with a bold flavor.",
       "categoryId": "c2"
@@ -158,7 +158,7 @@
       "id": "p11",
       "name": "Coca-Cola Light",
       "price": 24000,
-      "quantity": 150,
+      "stock": 150,
       "image": "https://www.coca-cola.com/content/dam/onexp/vn/vi/brands/coca-cola/vn-coca-cola-light.png/width1960.png",
       "description": "Low-calorie version of the classic Coca-Cola with the same great taste.",
       "categoryId": "c2"
@@ -167,7 +167,7 @@
       "id": "p12",
       "name": "Sprite",
       "price": 24000,
-      "quantity": 150,
+      "stock": 150,
       "image": "https://www.coca-cola.com/content/dam/onexp/vn/vi/brands/sprite/vn-sprite-huong-chanh.png/width1960.png",
       "description": "Lemon-lime soda with a crisp, clean taste.",
       "categoryId": "c2"
@@ -176,7 +176,7 @@
       "id": "p13",
       "name": "Fanta Orange",
       "price": 24000,
-      "quantity": 160,
+      "stock": 160,
       "image": "https://www.coca-cola.com/content/dam/onexp/vn/vi/brands/fanta/vn-fanta-hu-orange.png/width1960.png",
       "description": "Bright, fruity orange soda full of fun and fizz.",
       "categoryId": "c2"
@@ -185,7 +185,7 @@
       "id": "p14",
       "name": "Fanta Cream Soda",
       "price": 26000,
-      "quantity": 140,
+      "stock": 140,
       "image": "https://www.coca-cola.com/content/dam/onexp/vn/vi/brands/fanta/vn-fanta-hu-soda-kem.png/width1960.png",
       "description": "Refreshing cream soda flavor with a sweet and creamy taste from Fanta.",
       "categoryId": "c2"
@@ -194,7 +194,7 @@
       "id": "p15",
       "name": "Bottled Water",
       "price": 15000,
-      "quantity": 300,
+      "stock": 300,
       "image": "https://www.coca-cola.com/content/dam/onexp/vn/home-image/dasani/prod-desktop.png/width1960.png",
       "description": "Pure, fresh bottled mineral water.",
       "categoryId": "c2"
@@ -203,7 +203,7 @@
       "id": "p16",
       "name": "Schweppes Tonic Water",
       "price": 28000,
-      "quantity": 110,
+      "stock": 110,
       "image": "https://www.coca-cola.com/content/dam/onexp/vn/vi/brands/schweppes/vn-schweppes-tonic.png/width1960.png",
       "description": "Classic tonic water with a crisp, slightly bitter taste, perfect on its own or as a mixer.",
       "categoryId": "c2"
@@ -212,7 +212,7 @@
       "id": "p17",
       "name": "Schweppes Ginger Ale",
       "price": 28000,
-      "quantity": 100,
+      "stock": 100,
       "image": "https://www.coca-cola.com/content/dam/onexp/vn/vi/brands/schweppes/vn-schweppes-ginger-ale.png/width1960.png",
       "description": "Refreshing ginger ale with a mild spicy-sweet flavor, great as a mixer or chilled drink.",
       "categoryId": "c2"
@@ -221,7 +221,7 @@
       "id": "p18",
       "name": "Caesar Salad",
       "price": 69000,
-      "quantity": 35,
+      "stock": 35,
       "image": "https://natashaskitchen.com/wp-content/uploads/2019/01/Caesar-Salad-Recipe-3.jpg",
       "description": "Classic Caesar salad with crisp romaine, croutons, and Parmesan cheese.",
       "categoryId": "c3"
@@ -230,7 +230,7 @@
       "id": "p19",
       "name": "Greek Salad",
       "price": 72000,
-      "quantity": 30,
+      "stock": 30,
       "image": "https://cdn.loveandlemons.com/wp-content/uploads/2019/07/greek-salad-2-580x756.jpg",
       "description": "A refreshing mix of cucumber, tomato, feta cheese, and olives.",
       "categoryId": "c3"
@@ -239,7 +239,7 @@
       "id": "p20",
       "name": "Fruit Salad",
       "price": 55000,
-      "quantity": 45,
+      "stock": 45,
       "image": "https://cdn.loveandlemons.com/wp-content/uploads/2025/06/fruit-salad-recipe-580x705.jpg",
       "description": "Seasonal mixed fruits served with yogurt dressing.",
       "categoryId": "c3"
@@ -248,7 +248,7 @@
       "id": "p21",
       "name": "Avocado Salad",
       "price": 78000,
-      "quantity": 25,
+      "stock": 25,
       "image": "https://cdn.loveandlemons.com/wp-content/uploads/2024/07/avocado-salad-1-580x810.jpg",
       "description": "Fresh avocado slices with mixed greens, cherry tomatoes, and a light vinaigrette.",
       "categoryId": "c3"
@@ -257,7 +257,7 @@
       "id": "p22",
       "name": "Caprese Salad",
       "price": 80000,
-      "quantity": 28,
+      "stock": 28,
       "image": "https://cdn.loveandlemons.com/wp-content/uploads/2019/08/caprese-salad-recipe-580x860.jpg",
       "description": "Sliced fresh mozzarella, tomatoes, and basil drizzled with balsamic glaze.",
       "categoryId": "c3"
@@ -266,7 +266,7 @@
       "id": "p23",
       "name": "Quinoa Salad",
       "price": 85000,
-      "quantity": 22,
+      "stock": 22,
       "image": "https://cdn.loveandlemons.com/wp-content/uploads/2020/08/quinoa-salad-recipes-580x763.jpg",
       "description": "Protein-rich quinoa with roasted vegetables and a lemon-tahini dressing.",
       "categoryId": "c3"
@@ -275,7 +275,7 @@
       "id": "p24",
       "name": "Cobb Salad",
       "price": 90000,
-      "quantity": 20,
+      "stock": 20,
       "image": "https://www.recipetineats.com/tachyon/2023/08/Cobb-Salad_0.jpg?resize=900%2C1260&zoom=0.72",
       "description": "Classic Cobb salad with chicken, bacon, eggs, avocado, and blue cheese.",
       "categoryId": "c3"
@@ -284,7 +284,7 @@
       "id": "p25",
       "name": "Spinach Salad",
       "price": 76000,
-      "quantity": 20,
+      "stock": 20,
       "image": "https://cdn.loveandlemons.com/wp-content/uploads/2023/11/spinach-salad-1-580x770.jpg",
       "description": "Fresh baby spinach with cherry tomatoes, red onions, and a light balsamic vinaigrette.",
       "categoryId": "c3"
@@ -293,7 +293,7 @@
       "id": "p26",
       "name": "Waldorf Salad",
       "price": 82000,
-      "quantity": 18,
+      "stock": 18,
       "image": "https://cdn.loveandlemons.com/wp-content/uploads/2024/11/waldorf-salad-recipe-580x763.jpg",
       "description": "Classic Waldorf salad with apples, celery, walnuts, and creamy dressing.",
       "categoryId": "c3"
@@ -302,7 +302,7 @@
       "id": "p27",
       "name": "French Fries",
       "price": 39000,
-      "quantity": 150,
+      "stock": 150,
       "image": "https://www.recipetineats.com/tachyon/2022/09/Fries-with-rosemary-salt_1.jpg?resize=900%2C1125&zoom=0.72",
       "description": "Golden crispy fries seasoned with a pinch of salt.",
       "categoryId": "c4"
@@ -311,7 +311,7 @@
       "id": "p28",
       "name": "Onion Rings",
       "price": 42000,
-      "quantity": 120,
+      "stock": 120,
       "image": "https://www.allrecipes.com/thmb/enmDcltygGF5cR9yMu3DAsfOwD0=/0x512/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/AR-82659-old-fashioned-onion-rings-DDMFS-beauty-3x4-0392e762554545be97798821fccb7e67.jpg",
       "description": "Crispy battered onion rings, golden fried and delicious.",
       "categoryId": "c4"
@@ -320,7 +320,7 @@
       "id": "p29",
       "name": "Mozzarella Sticks",
       "price": 55000,
-      "quantity": 90,
+      "stock": 90,
       "image": "https://www.allrecipes.com/thmb/ZiFhHliWVbS_T9hhw-Fc3GLJVNU=/0x512/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/23596-fried-mozzarella-cheese-sticks-DDMFS-4x3-842a0eaebf6b435a8d3a8b04325e13eb.jpg",
       "description": "Breaded mozzarella sticks fried to perfection, served with marinara sauce.",
       "categoryId": "c4"
@@ -329,7 +329,7 @@
       "id": "p30",
       "name": "Chicken Nuggets",
       "price": 60000,
-      "quantity": 100,
+      "stock": 100,
       "image": "https://www.allrecipes.com/thmb/g3lJQR_gm7aEoau3Pj_o8mVYOI0=/0x512/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/AR-8849-HomemadeChickenNuggets-beauty-4x3-ca915ee936054272af1b506181923c7f.jpg",
       "description": "Juicy chicken nuggets fried golden, served with ketchup or honey mustard.",
       "categoryId": "c4"
@@ -338,7 +338,7 @@
       "id": "p31",
       "name": "Garlic Bread",
       "price": 45000,
-      "quantity": 80,
+      "stock": 80,
       "image": "https://www.ambitiouskitchen.com/wp-content/uploads/2023/02/Garlic-Bread-4-594x594.jpg",
       "description": "Warm, buttery garlic bread with a crispy crust and soft interior.",
       "categoryId": "c4"
@@ -347,7 +347,7 @@
       "id": "p32",
       "name": "Potato Wedges",
       "price": 48000,
-      "quantity": 110,
+      "stock": 110,
       "image": "https://cdn.loveandlemons.com/wp-content/uploads/2021/10/potato-wedges-1-580x754.jpg",
       "description": "Crispy on the outside, soft on the inside potato wedges, lightly seasoned.",
       "categoryId": "c4"
@@ -356,7 +356,7 @@
       "id": "p33",
       "name": "Fried Zucchini Sticks",
       "price": 52000,
-      "quantity": 70,
+      "stock": 70,
       "image": "https://cdn.apartmenttherapy.info/image/upload/f_auto,q_auto:eco,c_fit,w_730,h_913/k%2FPhoto%2FRecipes%2F2022-04_Fried-Zucchini%2F2022-04-26_ATK3499",
       "description": "Crispy fried zucchini sticks served with a creamy dip.",
       "categoryId": "c4"
@@ -365,7 +365,7 @@
       "id": "p34",
       "name": "Sweet Potato Fries",
       "price": 50000,
-      "quantity": 95,
+      "stock": 95,
       "image": "https://www.simplyrecipes.com/thmb/_kzecfbEU8HNwmLgzO8mwYIe5RE=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/Simply-Recipes-Sweet-Potato-Fries-METHOD-LEAD-1-V-061fa434e5f34e0db427c171e429edca.jpg",
       "description": "Crispy sweet potato fries with a hint of cinnamon and salt.",
       "categoryId": "c4"
@@ -374,33 +374,15 @@
       "id": "p35",
       "name": "Cheese Balls",
       "price": 56000,
-      "quantity": 85,
+      "stock": 85,
       "image": "https://www.allrecipes.com/thmb/mqTHf9-RopuNWwIfR-BikbujkXg=/0x512/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/16600-Best-Cheese-Ball-DDMFS-Beauty-4x3-8de76f9e1ba148a698c6a97118756909.jpg",
       "description": "Deep-fried cheese balls with a crunchy exterior and gooey cheesy center.",
       "categoryId": "c4"
     }
   ],
-  "carts": [
-    {
-      "id": "cart1",
-      "user_id": "u2",
-      "products": [
-        {
-          "product_id": "p1",
-          "quantity": 2
-        },
-        {
-          "product_id": "p3",
-          "quantity": 3
-        }
-      ],
-      "createdAt": "2025-10-20T10:00:00"
-    }
-  ],
   "orders": [
     {
       "id": "o1",
-      "cart_id": "cart1",
       "user_id": "u2",
       "userInfo": {
         "fullName": "Nguyễn Thị Bích",
@@ -411,17 +393,107 @@
         {
           "product_id": "p1",
           "price": 55000,
-          "quantity": 2
+          "stock": 2
         },
         {
           "product_id": "p3",
           "price": 15000,
-          "quantity": 3
+          "stock": 3
         }
       ],
       "totalAmount": 155000,
       "status": "pending",
       "createdAt": "2025-10-20T10:30:00"
+    },
+    {
+      "id": "o2",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "Nguyễn Quang Thuấn",
+        "phone": "0961378056",
+        "address": "Hà Nội",
+        "note": "ít cay"
+      },
+      "products": [
+        {
+          "product_id": "p8",
+          "price": 129000,
+          "stock": 2
+        },
+        {
+          "product_id": "p16",
+          "price": 28000,
+          "stock": 2
+        },
+        {
+          "product_id": "p17",
+          "price": 28000,
+          "stock": 3
+        }
+      ],
+      "totalAmount": 398024,
+      "status": "pending",
+      "createdAt": "2025-11-01T15:09:42.347Z"
+    },
+    {
+      "id": "o3",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "Nguyễn Quang Thuấn",
+        "phone": "0961378056",
+        "address": "abc",
+        "note": "def"
+      },
+      "products": [
+        {
+          "product_id": "p8",
+          "price": 129000,
+          "stock": 2
+        },
+        {
+          "product_id": "p16",
+          "price": 28000,
+          "stock": 2
+        },
+        {
+          "product_id": "p17",
+          "price": 28000,
+          "stock": 3
+        }
+      ],
+      "totalAmount": 398024,
+      "status": "pending",
+      "createdAt": "2025-11-01T15:13:29.947Z"
+    },
+    {
+      "id": "o4",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "Nguyễn Quang Thuấn",
+        "phone": "0961378056",
+        "address": "a",
+        "note": "b"
+      },
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        },
+        {
+          "product_id": "p6",
+          "price": 102000,
+          "stock": 1
+        },
+        {
+          "product_id": "p8",
+          "price": 129000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 340024,
+      "status": "pending",
+      "createdAt": "2025-11-01T15:18:31.443Z"
     }
   ]
 }

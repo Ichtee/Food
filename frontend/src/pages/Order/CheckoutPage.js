@@ -1,0 +1,176 @@
+import React, { useEffect, useState } from 'react';
+import axios from "axios";
+import { useCart } from '../../context/CartContext';
+
+export const CheckoutPage = () => {
+  const { cart, removeItemCart } = useCart();
+  const [formData, setFormData] = useState({
+    fullName: "",
+    phone: "",
+    address: "",
+    note: ""
+  });
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleCheckout = async () => {
+    const selectedPayment = document.querySelector('input[name="payment-method"]:checked')?.id;
+
+    const res = await axios.get("http://localhost:5000/orders");
+    const orderId = `o${res.data.length + 1}`;
+
+    const newOrder = {
+      id: orderId,
+      user_id: "u1",
+      userInfo: {
+        fullName: formData.fullName,
+        phone: formData.phone,
+        address: formData.address,
+        note: formData.note,
+      },
+      products: cart.map(item => ({
+        product_id: item.id,
+        price: item.price,
+        stock: item.quantity
+      })),
+      totalAmount: total + 14 + 10,
+      status: "pending",
+      createdAt: new Date().toISOString()
+    };
+
+    try {
+      await axios.post("http://localhost:5000/orders", newOrder);
+
+      if (selectedPayment === "vnpay") {
+        alert("Thanh toán VNPay thành công! Đơn hàng sẽ sớm giao đến bạn.");
+      } else {
+        alert("Đặt hàng thành công! Thanh toán khi nhận hàng (COD).");
+      }
+
+      removeItemCart();
+
+      window.location.href = "/";
+
+    } catch (err) {
+      console.error("Lỗi khi lưu đơn hàng:", err);
+      alert("Không thể lưu đơn hàng. Vui lòng thử lại!");
+    }
+  };
+
+  return (
+    <>
+      <div className="shopping-cart-block" style={{ paddingTop: "100px" }}>
+        <div className="container">
+          <div className="row">
+            <div className="col-12">
+              <div className="table-responsive">
+                <table className="shop-table table">
+                  <thead>
+                    <tr>
+                      <th colSpan="2" className="product-name">Product</th>
+                      <th className="product-price text-center">Price</th>
+                      <th className="product-quantity text-center">Quantity</th>
+                      <th className="product-total">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {cart.map((food) => (
+                      <tr className="shoping-cart-item" key={food.id}>
+                        <td className="product-thumbnail">
+                          <img
+                            src={food.image}
+                            style={{ width: "100px", height: "100px", objectFit: "cover", borderRadius: "10px" }}
+                            alt={food.name}
+                          />
+                        </td>
+                        <td className="product-info">
+                          <h2>{food.name}</h2>
+                          <p>{food.description}</p>
+                        </td>
+                        <td className="product-price text-center">
+                          <span className="amount">{food.price}₫</span>
+                        </td>
+                        <td className="product-quantity text-center">
+                          <div className="quantity">{food.quantity}</div>
+                        </td>
+                        <td className="product-subtotal text-center">
+                          <span className="amount-total">{(food.price * food.quantity).toLocaleString()}₫</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="shopping-checkout-section ptb-100">
+        <div className="container ml-t-5">
+          <div className="row">
+            {/* Thông tin cá nhân */}
+            <div className="col-lg-4 col-md-6">
+              <div className="checkout-form-row">
+                <h3 className="heading-medium">Billing Details</h3>
+                <div className="form-group">
+                  <input type="text" className="form-controllar" name="fullName" placeholder="Full Name" defaultValue={formData.fullName} onChange={handleChange} />
+                </div>
+                <div className="form-group">
+                  <input type="number" className="form-controllar" name="phone" placeholder="Phone Number" defaultValue={formData.phone} onChange={handleChange} />
+                </div>
+                <div className="form-group">
+                  <textarea className="form-controllar" name="address" placeholder="Address" defaultValue={formData.address} onChange={handleChange}></textarea>
+                </div>
+                <div className="form-group">
+                  <textarea className="form-controllar" name="note" placeholder="Order Note" defaultValue={formData.note} onChange={handleChange}></textarea>
+                </div>
+              </div>
+            </div>
+
+            {/* Thanh toán */}
+            <div className="col-lg-8">
+              <div className="checkout-form-row">
+                <div className="cart-total-area" style={{ backgroundColor: "white" }}>
+                  <div className="cart-total-info">
+                    <ul className="list">
+                      <li className="cart-subtotal"><span>Sub Total</span> <strong>{total}€</strong></li>
+                      <li className="order-shipping"><span>Shipping & Handling </span> <strong>14€</strong>
+                      </li>
+                      <li className="vat"><span>VAT 12% </span> <strong>10€</strong></li>
+                    </ul>
+                    <h3 className="cart-total-amount">
+                      <span>order total</span>
+                      <span className="amount">{total + 14 + 10}€</span>
+                    </h3>
+                  </div>
+                  <div className="payment-method">
+                    <div className="form-group">
+                      <input name="payment-method" id="cod" type="radio" defaultChecked />
+                      <label className="payment-radio" htmlFor="cod">Cash on Delivery</label>
+                    </div>
+                    <div className="form-group">
+                      <input name="payment-method" id="vnpay" type="radio" />
+                      <label className="payment-radio" htmlFor="vnpay">VNPay QR</label>
+                    </div>
+                  </div>
+                  <div className="text-center">
+                    <button type="button" className="btn btn-default" onClick={handleCheckout}>
+                      Checkout
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};

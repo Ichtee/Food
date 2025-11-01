@@ -2,8 +2,11 @@ import { Link } from "react-router-dom";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { useCart } from "../../context/CartContext";
 
-export const SlideFood = ({products}) => {
+export const SlideFood = ({ products }) => {
+  const { addItem } = useCart();
+
   const sliderSettings = {
     dots: false,
     arrows: false,
@@ -19,6 +22,11 @@ export const SlideFood = ({products}) => {
     ],
   };
 
+  const handleAddCart = (product) => {
+    addItem(product);
+    alert(`Đã thêm "${product.name}" vào giỏ hàng`);
+  };
+
   return (
     <div className="related-foodmenu-block style-two ptb-100">
       <div className="container">
@@ -27,7 +35,7 @@ export const SlideFood = ({products}) => {
             {products.map((product) => (
               <div key={product.id} style={{ padding: "10px" }}>
                 <div className="food-grid-item grid-style-one">
-                  <div className="food-thumb" style={{height: "300px"}}>
+                  <div className="food-thumb" style={{ height: "300px" }}>
                     <img
                       src={product.image}
                       alt={product.name}
@@ -52,7 +60,12 @@ export const SlideFood = ({products}) => {
                     </p>
                     <div className="food-price">{product.price}$</div>
                     <div className="food-cart-tools">
-                      <a href="#" className="food-cart btn btn-default">
+                      <a href="#" className="food-cart btn btn-default"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleAddCart(product);
+                        }}
+                      >
                         Add to cart
                       </a>
                       <a href="#" className="add-bookmark">
