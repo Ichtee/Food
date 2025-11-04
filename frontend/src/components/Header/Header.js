@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 
 export const Header = () => {
@@ -8,6 +8,74 @@ export const Header = () => {
   const [activeItem, setActiveItem] = useState(null);
 
   const { cart, removeItem } = useCart();
+
+  const navigate = useNavigate();
+
+  const [user, setUser] = useState(() => {
+    const userId = localStorage.getItem("userId");
+    if (!userId) return null;
+
+    return {
+      id: userId,
+      fullName: localStorage.getItem("userName") || "",
+      email: localStorage.getItem("userEmail") || "",
+      role: localStorage.getItem("userRole") || "user"
+    };
+  });
+
+  useEffect(() => {
+    const onAuthChanged = () => {
+      const userId = localStorage.getItem("userId");
+      if (!userId) {
+        setUser(null);
+      } else {
+        setUser({
+          id: userId,
+          fullName: localStorage.getItem("userName") || "",
+          email: localStorage.getItem("userEmail") || "",
+          role: localStorage.getItem("userRole") || "user"
+        });
+      }
+    };
+
+    window.addEventListener("auth:changed", onAuthChanged);
+    window.addEventListener("userLogin", onAuthChanged);
+
+    return () => {
+      window.removeEventListener("auth:changed", onAuthChanged);
+      window.removeEventListener("userLogin", onAuthChanged);
+    };
+  }, []);
+
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key === "userId" || e.key === "userName" || e.key === "userRole") {
+        const userId = localStorage.getItem("userId");
+        if (!userId) {
+          setUser(null);
+        } else {
+          setUser({
+            id: userId,
+            fullName: localStorage.getItem("userName") || "",
+            email: localStorage.getItem("userEmail") || "",
+            role: localStorage.getItem("userRole") || "user"
+          });
+        }
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userName");
+    localStorage.removeItem("userEmail");
+    localStorage.removeItem("userRole");
+    setUser(null);
+    window.dispatchEvent(new Event("auth:changed"));
+    navigate("/login");
+  };
 
   // Gọi API khi component mount
   useEffect(() => {
@@ -118,7 +186,9 @@ export const Header = () => {
                             </li>
                             <li><a href="/about">About</a></li>
                             <li><a href="/contact">Contact</a></li>
-                            <li><a href="/dashboard">Dashboard</a></li>
+                            {user?.role === "admin" && (
+                              <li><a href="/dashboard">Dashboard</a></li>
+                            )}
                           </ul>
                         </div>
                       </div>
@@ -129,8 +199,8 @@ export const Header = () => {
 
                     <div className="intro-socail-share">
                       <div className="socail-share">
-                        <a href="#"><span className="fab fa-facebook-f" style={{ fontSize: "20px" }}></span></a>
-                        <a href="#"><span className="fab fa-instagram" style={{ fontSize: "20px" }}></span></a>
+                        <a href="https://www.facebook.com/"><span className="fab fa-facebook-f" style={{ fontSize: "20px" }}></span></a>
+                        <a href="https://www.instagram.com/"><span className="fab fa-instagram" style={{ fontSize: "20px" }}></span></a>
                       </div>
                     </div>
 
@@ -182,10 +252,17 @@ export const Header = () => {
                       <div className="cart-list" style={{ width: "150px", padding: "20px 20px 10px 0", margin: "0" }}>
                         <div className="cart-item" style={{ padding: "0", margin: "0", border: "0" }}>
                           <ul className="user-menu" style={{ listStyle: "none", display: "flex", gap: "20px", flexDirection: "column" }}>
-                            <li><a href="/login">Login</a></li>
-                            <li><a href="/register">Register</a></li>
-                            <li><a href="/profile">Profile</a></li>
-                            <li><a href="/logout">Logout</a></li>
+                            {user ? (
+                              <>
+                                <li><a href="/profile">Profile</a></li>
+                                <li><a href="#" onClick={(e) => { e.preventDefault(); handleLogout(); }}>Logout</a></li>
+                              </>
+                            ) : (
+                              <>
+                                <li><a href="/login">Login</a></li>
+                                <li><a href="/register">Register</a></li>
+                              </>
+                            )}
                           </ul>
                         </div>
                       </div>

@@ -10,7 +10,14 @@ import { CheckoutPage } from "./pages/Order/CheckoutPage";
 import { CategoryPage }from "./pages/Admin/CategoryPage";
 import { UserPage } from "./pages/Admin/UserPage";
 import { ProductPage } from "./pages/Admin/ProductPage";
-
+import Profile from "./pages/Auth/Profile";
+import Login from "./pages/Auth/Login";
+import Register from "./pages/Auth/Register";
+import ForgotPassword from "./pages/Auth/ForgotPassword";
+import ChangePassword from "./pages/Auth/ChangePassword";
+import { AboutPage } from "./pages/About/AboutPage";
+import { ContactPage } from "./pages/Contact/ContactPage";
+import { DashboardPage } from "./pages/Admin/DashboardPage";
 function App() {
   return (
     <>
@@ -26,7 +33,18 @@ function App() {
               <Route path="category" element={<CategoryPage />} />
               <Route path="user" element={<UserPage />} />
               <Route path="product" element={<ProductPage />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
             </Route>
+
+            {/* Auth */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/change-password" element={<ChangePassword />} />
+
             <Route path="*" element={<Error404Page />} />
           </Routes>
         </BrowserRouter>

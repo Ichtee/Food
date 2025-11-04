@@ -3,7 +3,7 @@
     {
       "id": "u1",
       "fullName": "Admin FastFood",
-      "email": "admin@fastfood.com",
+      "email": "admin01@gmail.com",
       "password": "123456",
       "phone": "0909123456",
       "address": "123 Lê Lợi, TP.HCM",
@@ -34,6 +34,20 @@
       "status": true,
       "dateOfBirth": "1998-03-22",
       "gender": "Female",
+      "otpList": []
+    },
+    {
+      "id": "u3",
+      "fullName": "trần anh dũng",
+      "email": "testUser@gmail.com",
+      "password": "123456",
+      "phone": "0123456789",
+      "address": "không có",
+      "role": "user",
+      "image": "",
+      "status": true,
+      "dateOfBirth": "2004-01-30",
+      "gender": "Male",
       "otpList": []
     }
   ],
