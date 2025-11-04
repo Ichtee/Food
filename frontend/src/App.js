@@ -7,6 +7,9 @@ import { ProductDetailPage } from "./pages/Menu/ProductDetailPage";
 import { CartProvider } from "./context/CartContext";
 import { CartPage } from "./pages/Order/CartPage";
 import { CheckoutPage } from "./pages/Order/CheckoutPage";
+import { CategoryPage }from "./pages/Admin/CategoryPage";
+import { UserPage } from "./pages/Admin/UserPage";
+import { ProductPage } from "./pages/Admin/ProductPage";
 
 function App() {
   return (
@@ -20,6 +23,9 @@ function App() {
               <Route path="menu/:id" element={<ProductDetailPage />} />
               <Route path="cart" element={<CartPage />} />
               <Route path="checkout" element={<CheckoutPage />} />
+              <Route path="category" element={<CategoryPage />} />
+              <Route path="user" element={<UserPage />} />
+              <Route path="product" element={<ProductPage />} />
             </Route>
             <Route path="*" element={<Error404Page />} />
           </Routes>
