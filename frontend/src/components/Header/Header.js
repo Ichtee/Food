@@ -6,6 +6,8 @@ export const Header = () => {
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [activeItem, setActiveItem] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchResult, setSearchResult] = useState([]);
 
   const { cart, removeItem } = useCart();
 
@@ -33,6 +35,19 @@ export const Header = () => {
     fetchData();
   }, []);
 
+  //Xử lý tìm kiếm
+  useEffect(() => {
+    if (searchTerm.trim() === "") {
+      setSearchResult([]);
+      return;
+    }
+
+    const filtered = products.filter((p) =>
+      p.name.toLowerCase().includes(searchTerm.toLocaleLowerCase())
+    );
+    setSearchResult(filtered.slice(0, 6));
+  }, [searchTerm, products]);
+
   const handleRemoveCart = (food) => {
     removeItem(food.id);
     alert(`Đã xoá "${food.name}" khỏi giỏ hàng`);
@@ -42,7 +57,10 @@ export const Header = () => {
 
   return (
     <>
-      <header className="site-header header-style-thirteen intro-element header-absolute" style={{ backgroundColor: "#181818", position: "sticky" }}>
+      <header
+        className="site-header header-style-thirteen intro-element header-absolute"
+        style={{ backgroundColor: "#181818", position: "sticky" }}
+      >
         <div className="navigation-area">
           <div className="container">
             <div className="row">
@@ -50,14 +68,59 @@ export const Header = () => {
                 <div className="site-navigation">
                   <div className="site-branding">
                     <a href="/">
-                      <img src="/assets/images/logo/logo15.png" alt="Site Logo" style={{ maxWidth: "65%" }} />
+                      <img
+                        src="/assets/images/logo/logo15.png"
+                        alt="Site Logo"
+                        style={{ maxWidth: "65%" }}
+                      />
                     </a>
+                  </div>
+
+                  {/*Searching Bar */}
+                  <div className="header-search">
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Hôm nay bạn muốn ăn gì..."
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                    {searchResult.length > 0 && (
+                      <ul className="search-dropdown">
+                        {searchResult.map((p) => (
+                          <li key={p.id}>
+                            <Link
+                              to={`menu/${p.id}`}
+                              onclick={() => {
+                                setSearchTerm("");
+                                setSearchResult([]);
+                              }}
+                            >
+                              <img src={p.image} alt={p.name} />
+                              <div className="info">
+                                <div className="name">{p.name}</div>
+                                <div className="price">
+                                  {p.price.toLocaleString()} đ
+                                </div>
+                              </div>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                   <div className="header-right-area">
                     <nav className="navigation">
                       <div className="menu-wrapper">
                         <div className="menu-content">
-                          <ul className="mainmenu" style={{ display: "flex", justifyContent: "center", gap: "30px" }}>
+                          <ul
+                            className="mainmenu"
+                            style={{
+                              display: "flex",
+                              justifyContent: "center",
+                              gap: "30px",
+                            }}
+                          >
                             <li className="megamenu">
                               <a href="/menu">Menu</a>
                               <ul className="sub-menu megamenu-main style-two">
@@ -66,7 +129,8 @@ export const Header = () => {
                                     <div
                                       className="megamenu-bg-right bg-image"
                                       style={{
-                                        backgroundImage: "url('/assets/images/bg/bg-food.jpg')",
+                                        backgroundImage:
+                                          "url('/assets/images/bg/bg-food.jpg')",
                                         backgroundSize: "cover",
                                         backgroundPosition: "center",
                                       }}
@@ -78,20 +142,43 @@ export const Header = () => {
                                         <div className="col-lg-7">
                                           <div className="row">
                                             {categories.map((cat) => {
-                                              const catProducts = products.filter((p) => p.categoryId === cat.id);
+                                              const catProducts =
+                                                products.filter(
+                                                  (p) => p.categoryId === cat.id
+                                                );
 
                                               return (
-                                                <div key={cat.id} className="col-lg-3 megamenu-column">
+                                                <div
+                                                  key={cat.id}
+                                                  className="col-lg-3 megamenu-column"
+                                                >
                                                   <div className="megamenu-column-inner">
-                                                    <h3 className="megamenu-heading">{cat.name}</h3>
-                                                    <ul className="custom-megamenu" style={{ paddingBottom: "50px" }}>
-                                                      {catProducts.length > 0 ? (
+                                                    <h3 className="megamenu-heading">
+                                                      {cat.name}
+                                                    </h3>
+                                                    <ul
+                                                      className="custom-megamenu"
+                                                      style={{
+                                                        paddingBottom: "50px",
+                                                      }}
+                                                    >
+                                                      {catProducts.length >
+                                                      0 ? (
                                                         catProducts.map((p) => (
                                                           <li key={p.id}>
                                                             <Link
                                                               to={`/menu/${p.id}`}
-                                                              className={activeItem === p.id ? "active" : ""}
-                                                              onClick={() => setActiveItem(p.id)}
+                                                              className={
+                                                                activeItem ===
+                                                                p.id
+                                                                  ? "active"
+                                                                  : ""
+                                                              }
+                                                              onClick={() =>
+                                                                setActiveItem(
+                                                                  p.id
+                                                                )
+                                                              }
                                                             >
                                                               {p.name}
                                                             </Link>
@@ -99,7 +186,9 @@ export const Header = () => {
                                                         ))
                                                       ) : (
                                                         <li>
-                                                          <span className="text-muted">No products</span>
+                                                          <span className="text-muted">
+                                                            No products
+                                                          </span>
                                                         </li>
                                                       )}
                                                     </ul>
@@ -114,11 +203,16 @@ export const Header = () => {
                                   </div>
                                 </li>
                               </ul>
-
                             </li>
-                            <li><a href="/about">About</a></li>
-                            <li><a href="/contact">Contact</a></li>
-                            <li><a href="/dashboard">Dashboard</a></li>
+                            <li>
+                              <a href="/about">About</a>
+                            </li>
+                            <li>
+                              <a href="/contact">Contact</a>
+                            </li>
+                            <li>
+                              <a href="/dashboard">Dashboard</a>
+                            </li>
                           </ul>
                         </div>
                       </div>
@@ -126,11 +220,20 @@ export const Header = () => {
                   </div>
 
                   <div className="header-right-area">
-
                     <div className="intro-socail-share">
                       <div className="socail-share">
-                        <a href="#"><span className="fab fa-facebook-f" style={{ fontSize: "20px" }}></span></a>
-                        <a href="#"><span className="fab fa-instagram" style={{ fontSize: "20px" }}></span></a>
+                        <a href="#">
+                          <span
+                            className="fab fa-facebook-f"
+                            style={{ fontSize: "20px" }}
+                          ></span>
+                        </a>
+                        <a href="#">
+                          <span
+                            className="fab fa-instagram"
+                            style={{ fontSize: "20px" }}
+                          ></span>
+                        </a>
                       </div>
                     </div>
 
@@ -139,37 +242,61 @@ export const Header = () => {
                         <span className="icon-paper-bag"></span>
                         <sup>{cart.length}</sup>
                       </a>
-                      <div className="cart-list" style={{ maxHeight: "500px", overflow: "scroll", overflowX: "hidden" }}>
+                      <div
+                        className="cart-list"
+                        style={{
+                          maxHeight: "500px",
+                          overflow: "scroll",
+                          overflowX: "hidden",
+                        }}
+                      >
                         {cart.map((food) => (
                           <div className="cart-item" key={food.id}>
                             <div className="product-thumb">
-                              <img alt="Single product" src={food.image} style={{ borderRadius: "10px" }} />
+                              <img
+                                alt="Single product"
+                                src={food.image}
+                                style={{ borderRadius: "10px" }}
+                              />
                             </div>
 
                             <div className="product-info">
                               <h4 className="title">{food.name}</h4>
                               <div>x {food.quantity || 1}</div>
-                              <div className="price">{food.price * food.quantity}$</div>
+                              <div className="price">
+                                {food.price * food.quantity}$
+                              </div>
                               <div className="icon-closed">
-                                <a href="#"
+                                <a
+                                  href="#"
                                   onClick={(e) => {
                                     e.preventDefault();
                                     handleRemoveCart(food);
                                   }}
-                                ><i className="fas fa-times"></i></a>
+                                >
+                                  <i className="fas fa-times"></i>
+                                </a>
                               </div>
                             </div>
                           </div>
                         ))}
 
                         <div className="order-total">
-                          <h4 className="order">Total<span className="amount">{total}$</span>
+                          <h4 className="order">
+                            Total<span className="amount">{total}$</span>
                           </h4>
                         </div>
 
                         <div className="cart-btn-group">
-                          <a href="/cart" className="btn btn-default btn-primary">view cart</a>
-                          <a href="/checkout" className="btn btn-default">Checkout</a>
+                          <a
+                            href="/cart"
+                            className="btn btn-default btn-primary"
+                          >
+                            view cart
+                          </a>
+                          <a href="/checkout" className="btn btn-default">
+                            Checkout
+                          </a>
                         </div>
                       </div>
                     </div>
@@ -179,17 +306,42 @@ export const Header = () => {
                         <span className="icon-user"></span>
                       </a>
 
-                      <div className="cart-list" style={{ width: "150px", padding: "20px 20px 10px 0", margin: "0" }}>
-                        <div className="cart-item" style={{ padding: "0", margin: "0", border: "0" }}>
-                          <ul className="user-menu" style={{ listStyle: "none", display: "flex", gap: "20px", flexDirection: "column" }}>
-                            <li><a href="/login">Login</a></li>
-                            <li><a href="/register">Register</a></li>
-                            <li><a href="/profile">Profile</a></li>
-                            <li><a href="/logout">Logout</a></li>
+                      <div
+                        className="cart-list"
+                        style={{
+                          width: "150px",
+                          padding: "20px 20px 10px 0",
+                          margin: "0",
+                        }}
+                      >
+                        <div
+                          className="cart-item"
+                          style={{ padding: "0", margin: "0", border: "0" }}
+                        >
+                          <ul
+                            className="user-menu"
+                            style={{
+                              listStyle: "none",
+                              display: "flex",
+                              gap: "20px",
+                              flexDirection: "column",
+                            }}
+                          >
+                            <li>
+                              <a href="/login">Login</a>
+                            </li>
+                            <li>
+                              <a href="/register">Register</a>
+                            </li>
+                            <li>
+                              <a href="/profile">Profile</a>
+                            </li>
+                            <li>
+                              <a href="/logout">Logout</a>
+                            </li>
                           </ul>
                         </div>
                       </div>
-
                     </div>
 
                     <div className="hamburger-menus">

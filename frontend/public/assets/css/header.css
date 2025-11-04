@@ -1,0 +1,85 @@
+/* 🔹 Tổng thể header */
+.site-header {
+  background-color: #181818;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* 🔹 Thanh tìm kiếm */
+.header-search {
+  position: relative;
+  width: 300px;
+  margin-left: 20px;
+}
+
+.header-search input {
+  width: 100%;
+  border-radius: 20px;
+  padding: 8px 15px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #000;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.header-search input:focus {
+  border-color: #ff6600;
+  box-shadow: 0 0 4px rgba(255, 102, 0, 0.3);
+}
+
+/* 🔹 Dropdown kết quả */
+.search-dropdown {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.search-dropdown li {
+  padding: 6px 15px;
+}
+
+.search-dropdown li:hover {
+  background-color: #f7f7f7;
+}
+
+.search-dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #333;
+}
+
+.search-dropdown img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.search-dropdown .info {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-dropdown .info .name {
+  font-weight: 500;
+}
+
+.search-dropdown .info .price {
+  font-size: 13px;
+  color: #888;
+}
