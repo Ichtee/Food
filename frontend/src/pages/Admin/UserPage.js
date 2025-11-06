@@ -39,7 +39,11 @@ export const UserPage = () => {
 
   // Thêm hoặc sửa user
   const handleSubmit = async () => {
-    if (!formData.fullName.trim() || !formData.email.trim() || !formData.password.trim()) {
+    if (
+      !formData.fullName.trim() ||
+      !formData.email.trim() ||
+      !formData.password.trim()
+    ) {
       alert("Họ tên, email và mật khẩu không được để trống!");
       return;
     }
@@ -95,13 +99,18 @@ export const UserPage = () => {
   };
 
   return (
-    <div className="shopping-checkout-section ptb-100" style={{ paddingTop: "100px" }}>
+    <div
+      className="shopping-checkout-section ptb-100"
+      style={{ paddingTop: "100px" }}
+    >
       <div className="container">
         <div className="row">
           {/* Cột form */}
           <div className="col-lg-4 col-md-6">
             <div className="checkout-form-row">
-              <h3 className="heading-medium">{isEditing ? "Cập nhật người dùng" : "Thêm người dùng mới"}</h3>
+              <h3 className="heading-medium">
+                {isEditing ? "Cập nhật người dùng" : "Thêm người dùng mới"}
+              </h3>
               <div className="form-group">
                 <input
                   type="text"
@@ -196,17 +205,6 @@ export const UserPage = () => {
                   <option value="admin">Admin</option>
                 </select>
               </div>
-              <div className="form-group">
-                <label>
-                  <input
-                    type="checkbox"
-                    name="status"
-                    checked={formData.status}
-                    onChange={handleChange}
-                  />{" "}
-                  Kích hoạt tài khoản
-                </label>
-              </div>
               <div className="text-center">
                 <button className="btn btn-default" onClick={handleSubmit}>
                   {isEditing ? "Cập nhật" : "Thêm mới"}
@@ -217,7 +215,10 @@ export const UserPage = () => {
 
           {/* Cột bảng danh sách */}
           <div className="col-lg-8 col-md-6">
-            <div className="cart-total-area" style={{ backgroundColor: "white", padding: "20px" }}>
+            <div
+              className="cart-total-area"
+              style={{ backgroundColor: "white", padding: "20px" }}
+            >
               <h3 className="heading-medium">Danh sách người dùng</h3>
               <table className="shop-table table">
                 <thead>
@@ -225,8 +226,8 @@ export const UserPage = () => {
                     <th>ID</th>
                     <th>Tên</th>
                     <th>Email</th>
+                    <th>Số điện thoại</th>
                     <th>Vai trò</th>
-                    <th>Trạng thái</th>
                     <th>Hành động</th>
                   </tr>
                 </thead>
@@ -236,18 +237,26 @@ export const UserPage = () => {
                       <td>{u.id}</td>
                       <td>{u.fullName}</td>
                       <td>{u.email}</td>
+                      <td>{u.phone || "Chưa có"}</td>{" "}
+                      {/* Nếu chưa nhập thì hiển thị “Chưa có” */}
                       <td>{u.role}</td>
-                      <td>{u.status ? "Hoạt động" : "Khoá"}</td>
                       <td>
-                        <button className="btn btn-sm btn-warning me-2" onClick={() => handleEdit(u)}>
+                        <button
+                          className="btn btn-sm btn-warning me-2"
+                          onClick={() => handleEdit(u)}
+                        >
                           Sửa
                         </button>
-                        <button className="btn btn-sm btn-danger" onClick={() => handleDelete(u.id)}>
+                        <button
+                          className="btn btn-sm btn-danger"
+                          onClick={() => handleDelete(u.id)}
+                        >
                           Xoá
                         </button>
                       </td>
                     </tr>
                   ))}
+
                   {users.length === 0 && (
                     <tr>
                       <td colSpan="6" className="text-center">
