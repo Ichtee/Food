@@ -7,9 +7,19 @@ import { ProductDetailPage } from "./pages/Menu/ProductDetailPage";
 import { CartProvider } from "./context/CartContext";
 import { CartPage } from "./pages/Order/CartPage";
 import { CheckoutPage } from "./pages/Order/CheckoutPage";
+<<<<<<< HEAD
 import { CategoryPage }from "./pages/Admin/CategoryPage";
 import { UserPage } from "./pages/Admin/UserPage";
 import { ProductPage } from "./pages/Admin/ProductPage";
+=======
+import Profile from "./pages/Auth/Profile";
+import Login from "./pages/Auth/Login";
+import Register from "./pages/Auth/Register";
+import ForgotPassword from "./pages/Auth/ForgotPassword";
+import ChangePassword from "./pages/Auth/ChangePassword";
+import { AboutPage } from "./pages/About/AboutPage";
+import { ContactPage } from "./pages/Contact/ContactPage";
+>>>>>>> 3dfdedfdf7f0bed8b31d2c0f680056f3e78eb580
 
 function App() {
   return (
@@ -23,10 +33,23 @@ function App() {
               <Route path="menu/:id" element={<ProductDetailPage />} />
               <Route path="cart" element={<CartPage />} />
               <Route path="checkout" element={<CheckoutPage />} />
+<<<<<<< HEAD
               <Route path="category" element={<CategoryPage />} />
               <Route path="user" element={<UserPage />} />
               <Route path="product" element={<ProductPage />} />
+=======
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+>>>>>>> 3dfdedfdf7f0bed8b31d2c0f680056f3e78eb580
             </Route>
+
+            {/* Auth */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/change-password" element={<ChangePassword />} />
+
             <Route path="*" element={<Error404Page />} />
           </Routes>
         </BrowserRouter>
