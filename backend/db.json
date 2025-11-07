@@ -3,8 +3,13 @@
     {
       "id": "u1",
       "fullName": "Admin FastFood",
+<<<<<<< HEAD
       "email": "admin01@gmail.com",
       "password": "123456",
+=======
+      "email": "mom01@gmail.com",
+      "password": "11111111",
+>>>>>>> origin/dev
       "phone": "0909123456",
       "address": "123 Lê Lợi, TP.HCM",
       "role": "admin",

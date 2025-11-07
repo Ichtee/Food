@@ -72,11 +72,6 @@ export const ProductDetailPage = () => {
                   </div>
                   <p>{productDetail.description}</p>
                   <div className="food-item-info">
-                    <div className="food-price-and-status">
-                      <div className="food-status">
-                        {productDetail.stock} Available In Stocks
-                      </div>
-                    </div>
                     <form action="#">
                       <div className="food-detail-bottom">
                         <div className="input-spinner number" style={{ cursor: "pointer" }}>
