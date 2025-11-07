@@ -5,6 +5,8 @@ import { Error404Page } from "./pages/Error/Error404";
 import { MenuPage } from "./pages/Menu/MenuPage";
 import { ProductDetailPage } from "./pages/Menu/ProductDetailPage";
 import { CartProvider } from "./context/CartContext";
+import { OrderPage } from "./pages/Order/OrderPage";
+import { OrderDetail } from "./pages/Order/OrderDetail";
 import { CartPage } from "./pages/Order/CartPage";
 import { CheckoutPage } from "./pages/Order/CheckoutPage";
 import { CategoryPage } from "./pages/Admin/CategoryPage";
@@ -32,6 +34,8 @@ function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="menu" element={<MenuPage />} />
               <Route path="menu/:id" element={<ProductDetailPage />} />
+              <Route path="order" element={<OrderPage />} />
+              <Route path="order/:id" element={<OrderDetail />} />
               <Route path="cart" element={<CartPage />} />
               <Route path="checkout" element={<CheckoutPage />} />
               <Route path="category" element={<CategoryPage />} />

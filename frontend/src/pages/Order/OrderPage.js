@@ -13,7 +13,9 @@ export const OrderPage = () => {
     const res = await axios.get(
       `http://localhost:5000/orders?user_id=${userId}`
     );
-    setAllOrder(res.data);
+    setAllOrder(
+      res.data.sort((a, b) => Number(a.id.slice(1)) < Number(b.id.slice(1)) ? 1 : -1)
+    );
   };
 
   useEffect(() => {
@@ -73,17 +75,14 @@ export const OrderPage = () => {
               <td>{o.totalAmount}</td>
               <td>
                 <span
-                  className={`badge rounded-pill px-3 py-2 text-capitalize ${
-                    o.status === "pending"
-                      ? "bg-warning text-dark"
-                      : o.status === "processing"
-                      ? "bg-info text-dark"
-                      : o.status === "completed"
-                      ? "bg-success"
-                      : o.status === "canceled"
-                      ? "bg-danger"
-                      : "bg-secondary"
-                  }`}
+                  className={`badge rounded-pill px-3 py-2 text-capitalize`}
+                  style={{
+                    backgroundColor:
+                      o.status === "completed" ? "#e8f5e9" :
+                        o.status === "pending" ? "#fff3e0" :
+                          o.status === "processing" ? "#e3f2fd" :
+                            o.status === "cancelled" ? "#ffebee" : "#ffffff"
+                  }}
                 >
                   {capitalize(o.status)}
                 </span>
@@ -125,9 +124,8 @@ export const OrderPage = () => {
           {[...Array(totalPages)].map((_, index) => (
             <button
               key={index}
-              className={`btn ${
-                currentPage === index + 1 ? "btn-primary" : "btn-light"
-              }`}
+              className={`btn ${currentPage === index + 1 ? "btn-primary" : "btn-light"
+                }`}
               onClick={() => handlePageChange(index + 1)}
             >
               {index + 1}
