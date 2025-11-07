@@ -38,6 +38,26 @@ export const DashboardPage = () => {
               </button>
             </div>
           </div>
+
+          <div className="col-lg-4 col-md-6 mb-4">
+            <div className="cart-total-area" style={{ backgroundColor: "white", padding: "30px", borderRadius: "10px" }}>
+              <h4>Thống kê đơn hàng</h4>
+              <p>Xem báo cáo và thống kê đơn hàng</p>
+              <button className="btn btn-default mt-3" onClick={() => navigate("/order-statistics")}>
+                Vào trang
+              </button>
+            </div>
+          </div>
+
+          <div className="col-lg-4 col-md-6 mb-4">
+            <div className="cart-total-area" style={{ backgroundColor: "white", padding: "30px", borderRadius: "10px" }}>
+              <h4>Quản lý đơn hàng</h4>
+              <p>Xử lý và cập nhật trạng thái đơn hàng</p>
+              <button className="btn btn-default mt-3" onClick={() => navigate("/order-management")}>
+                Vào trang
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>

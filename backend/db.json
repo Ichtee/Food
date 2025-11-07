@@ -3,13 +3,8 @@
     {
       "id": "u1",
       "fullName": "Admin FastFood",
-<<<<<<< HEAD
       "email": "admin01@gmail.com",
       "password": "123456",
-=======
-      "email": "mom01@gmail.com",
-      "password": "11111111",
->>>>>>> dev
       "phone": "0909123456",
       "address": "123 Lê Lợi, TP.HCM",
       "role": "admin",
@@ -421,7 +416,7 @@
         }
       ],
       "totalAmount": 155000,
-      "status": "pending",
+      "status": "completed",
       "createdAt": "2025-10-20T10:30:00"
     },
     {
@@ -451,7 +446,7 @@
         }
       ],
       "totalAmount": 398024,
-      "status": "pending",
+      "status": "processing",
       "createdAt": "2025-11-01T15:09:42.347Z"
     },
     {
@@ -513,6 +508,191 @@
       "totalAmount": 340024,
       "status": "pending",
       "createdAt": "2025-11-01T15:18:31.443Z"
+    },
+    {
+      "id": "o5",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        },
+        {
+          "product_id": "p3",
+          "price": 99000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 208024,
+      "status": "processing",
+      "createdAt": "2025-11-07T03:31:57.077Z"
+    },
+    {
+      "id": "o6",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "gdsagsd",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 109024,
+      "status": "pending",
+      "createdAt": "2025-11-07T03:52:51.863Z"
+    },
+    {
+      "id": "o7",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "dsfzcv",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p3",
+          "price": 99000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 99024,
+      "status": "processing",
+      "createdAt": "2025-11-07T03:53:01.703Z"
+    },
+    {
+      "id": "o8",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 109024,
+      "status": "pending",
+      "createdAt": "2025-11-07T04:19:30.478Z"
+    },
+    {
+      "id": "o9",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 109024,
+      "status": "cancelled",
+      "createdAt": "2025-11-07T04:19:38.695Z"
+    },
+    {
+      "id": "o10",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 109024,
+      "status": "processing",
+      "createdAt": "2025-11-07T04:20:54.757Z"
+    },
+    {
+      "id": "o11",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 109024,
+      "status": "cancelled",
+      "createdAt": "2025-11-07T04:21:13.813Z"
+    },
+    {
+      "id": "o12",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 109024,
+      "status": "pending",
+      "createdAt": "2025-11-07T04:23:09.814Z"
+    },
+    {
+      "id": "o13",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p1",
+          "price": 89000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 89024,
+      "status": "cancelled",
+      "createdAt": "2025-11-07T04:25:01.129Z"
     }
   ]
 }
