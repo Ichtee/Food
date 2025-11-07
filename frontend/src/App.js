@@ -7,12 +7,7 @@ import { ProductDetailPage } from "./pages/Menu/ProductDetailPage";
 import { CartProvider } from "./context/CartContext";
 import { CartPage } from "./pages/Order/CartPage";
 import { CheckoutPage } from "./pages/Order/CheckoutPage";
-<<<<<<< HEAD
-
 import { CategoryPage } from "./pages/Admin/CategoryPage";
-=======
-import { CategoryPage }from "./pages/Admin/CategoryPage";
->>>>>>> origin/dev
 import { UserPage } from "./pages/Admin/UserPage";
 import { ProductPage } from "./pages/Admin/ProductPage";
 import Profile from "./pages/Auth/Profile";
@@ -50,8 +45,14 @@ function App() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/dashboard" element={<DashboardPage />} />
-              <Route path="/order-statistics" element={<OrderStatisticsPage />} />
-              <Route path="/order-management" element={<OrderManagementPage />} />
+              <Route
+                path="/order-statistics"
+                element={<OrderStatisticsPage />}
+              />
+              <Route
+                path="/order-management"
+                element={<OrderManagementPage />}
+              />
               <Route path="/profile" element={<Profile />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
