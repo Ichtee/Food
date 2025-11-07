@@ -1,0 +1,41 @@
+/* Ô tìm kiếm + sắp xếp chung */
+.search-sort-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+/* Ô nhập tìm kiếm */
+.search-input {
+  flex: 8;
+  padding: 10px 15px;
+  border-radius: 25px; /* 🟢 Bo tròn mềm mại */
+  border: 1px solid #ccc;
+  outline: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Bóng mờ nhẹ */
+}
+
+.search-input:focus {
+  border-color: #ff6600;
+  box-shadow: 0 3px 8px rgba(255, 102, 0, 0.2);
+}
+
+/* Dropdown sort */
+.sort-select {
+  flex: 2;
+  padding: 10px 15px;
+  border-radius: 25px; /* 🟢 Bo tròn đồng bộ với ô search */
+  border: 1px solid #ccc;
+  outline: none;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sort-select:hover {
+  border-color: #ff6600;
+}

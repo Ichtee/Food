@@ -10,7 +10,9 @@ export const OrderDetail = () => {
     try {
       const res = await axios.get(`http://localhost:5000/orders/${id}`);
       for (const p of Object.values(res.data.products)) {
-        const pDetail = await axios.get(`http://localhost:5000/products/${p.product_id}`);
+        const pDetail = await axios.get(
+          `http://localhost:5000/products/${p.product_id}`
+        );
         p.data = pDetail.data;
       }
 
@@ -38,7 +40,7 @@ export const OrderDetail = () => {
   const { userInfo, products, totalAmount, status, createdAt } = order;
 
   return (
-    <div className="container my-5" style={{paddingBottom: "100px"}}>
+    <div className="container my-5" style={{ paddingBottom: "100px" }}>
       <div className="card shadow-sm border-0">
         <div className="card-body">
           <h2 className="mb-4 text-primary fw-bold text-center">
@@ -87,14 +89,22 @@ export const OrderDetail = () => {
                       <td className="text-center">{index + 1}</td>
                       <td>{p.data.name}</td>
                       <td className="product-thumbnail text-center">
-                        <a href={`http://localhost:3000/menu/${p.product_id}`}><img src={p.data.image} style={{ width: "50px", height: "50px", objectFit: "cover", borderRadius: "10px" }}
-                          alt={p.data.name} /></a>
+                        <a href={`http://localhost:3000/menu/${p.product_id}`}>
+                          <img
+                            src={p.data.image}
+                            style={{
+                              width: "50px",
+                              height: "50px",
+                              objectFit: "cover",
+                              borderRadius: "10px",
+                            }}
+                            alt={p.data.name}
+                          />
+                        </a>
                       </td>
                       <td className="text-center">{p.price}</td>
                       <td className="text-center">{p.stock}</td>
-                      <td className="text-center">
-                        {p.price * p.stock}
-                      </td>
+                      <td className="text-center">{p.price * p.stock}</td>
                     </tr>
                   ))}
                 </tbody>

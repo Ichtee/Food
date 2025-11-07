@@ -14,8 +14,11 @@ export const ProductPage = () => {
     categoryId: "",
   });
   const [isEditing, setIsEditing] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState(""); // lọc theo danh mục
+  const [currentPage, setCurrentPage] = useState(1); // trang hiện tại
+  const itemsPerPage = 5; // số sản phẩm mỗi trang
 
-  // Lấy danh sách sản phẩm và danh mục
+  // --- Load dữ liệu ---
   const loadProducts = async () => {
     const res = await axios.get("http://localhost:5000/products");
     setProducts(res.data);
@@ -31,13 +34,13 @@ export const ProductPage = () => {
     loadCategories();
   }, []);
 
-  // Xử lý thay đổi input
+  // --- Thay đổi input ---
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Thêm hoặc cập nhật sản phẩm
+  // --- Thêm / Cập nhật ---
   const handleSubmit = async () => {
     if (!formData.name.trim() || !formData.price || !formData.categoryId) {
       alert("Vui lòng nhập đầy đủ tên, giá và chọn danh mục!");
@@ -46,7 +49,10 @@ export const ProductPage = () => {
 
     try {
       if (isEditing) {
-        await axios.put(`http://localhost:5000/products/${formData.id}`, formData);
+        await axios.put(
+          `http://localhost:5000/products/${formData.id}`,
+          formData
+        );
         alert("Cập nhật sản phẩm thành công!");
       } else {
         const newProduct = {
@@ -76,13 +82,13 @@ export const ProductPage = () => {
     }
   };
 
-  // Sửa
+  // --- Sửa ---
   const handleEdit = (product) => {
     setFormData(product);
     setIsEditing(true);
   };
 
-  // Xoá
+  // --- Xoá ---
   const handleDelete = async (id) => {
     if (window.confirm("Bạn có chắc muốn xoá sản phẩm này không?")) {
       await axios.delete(`http://localhost:5000/products/${id}`);
@@ -91,14 +97,35 @@ export const ProductPage = () => {
     }
   };
 
+  // --- Lọc theo danh mục ---
+  const filteredProducts =
+    selectedCategory === ""
+      ? products
+      : products.filter((p) => p.categoryId === selectedCategory);
+
+  // --- Tính toán phân trang ---
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  const indexOfLast = currentPage * itemsPerPage;
+  const indexOfFirst = indexOfLast - itemsPerPage;
+  const currentProducts = filteredProducts.slice(indexOfFirst, indexOfLast);
+
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+  };
+
   return (
-    <div className="shopping-checkout-section ptb-100" style={{ paddingTop: "100px" }}>
+    <div
+      className="shopping-checkout-section ptb-100"
+      style={{ paddingTop: "100px" }}
+    >
       <div className="container">
         <div className="row">
           {/* Form thêm/sửa sản phẩm */}
           <div className="col-lg-4 col-md-6">
             <div className="checkout-form-row">
-              <h3 className="heading-medium">{isEditing ? "Cập nhật sản phẩm" : "Thêm sản phẩm mới"}</h3>
+              <h3 className="heading-medium">
+                {isEditing ? "Cập nhật sản phẩm" : "Thêm sản phẩm mới"}
+              </h3>
               <div className="form-group">
                 <input
                   type="text"
@@ -173,8 +200,32 @@ export const ProductPage = () => {
 
           {/* Danh sách sản phẩm */}
           <div className="col-lg-8 col-md-6">
-            <div className="cart-total-area" style={{ backgroundColor: "white", padding: "20px" }}>
-              <h3 className="heading-medium">Danh sách sản phẩm</h3>
+            <div
+              className="cart-total-area"
+              style={{ backgroundColor: "white", padding: "20px" }}
+            >
+              <div className="d-flex justify-content-between align-items-center mb-3">
+                <h3 className="heading-medium mb-0">Danh sách sản phẩm</h3>
+
+                {/* Bộ lọc danh mục */}
+                <select
+                  className="form-controllar"
+                  style={{ width: "200px" }}
+                  value={selectedCategory}
+                  onChange={(e) => {
+                    setSelectedCategory(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                >
+                  <option value="">Tất cả danh mục</option>
+                  {categories.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <table className="shop-table table">
                 <thead>
                   <tr>
@@ -188,39 +239,79 @@ export const ProductPage = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {products.map((p) => (
+                  {currentProducts.map((p) => (
                     <tr key={p.id}>
                       <td>{p.id}</td>
                       <td>{p.name}</td>
                       <td>{p.price.toLocaleString()}₫</td>
                       <td>{p.stock}</td>
-                      <td>{p.categoryId}</td>
+                      <td>
+                        {categories.find((c) => c.id === p.categoryId)?.name ||
+                          p.categoryId}
+                      </td>
                       <td>
                         <img
                           src={p.image}
                           alt={p.name}
-                          style={{ width: "70px", height: "70px", objectFit: "cover", borderRadius: "10px" }}
+                          style={{
+                            width: "70px",
+                            height: "70px",
+                            objectFit: "cover",
+                            borderRadius: "10px",
+                          }}
                         />
                       </td>
                       <td>
-                        <button className="btn btn-sm btn-warning me-2" onClick={() => handleEdit(p)}>
+                        <button
+                          className="btn btn-sm btn-warning me-2"
+                          onClick={() => handleEdit(p)}
+                        >
                           Sửa
                         </button>
-                        <button className="btn btn-sm btn-danger" onClick={() => handleDelete(p.id)}>
+                        <button
+                          className="btn btn-sm btn-danger"
+                          onClick={() => handleDelete(p.id)}
+                        >
                           Xoá
                         </button>
                       </td>
                     </tr>
                   ))}
-                  {products.length === 0 && (
+                  {currentProducts.length === 0 && (
                     <tr>
                       <td colSpan="7" className="text-center">
-                        Chưa có sản phẩm nào.
+                        Không có sản phẩm nào.
                       </td>
                     </tr>
                   )}
                 </tbody>
               </table>
+
+              {/* Phân trang */}
+              <div className="d-flex justify-content-center mt-3">
+                <nav>
+                  <ul className="pagination">
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                      (page) => (
+                        <li
+                          key={page}
+                          className={`page-item ${
+                            page === currentPage ? "active" : ""
+                          }`}
+                          style={{ cursor: "pointer" }}
+                        >
+                          <button
+                            className="page-link"
+                            onClick={() => handlePageChange(page)}
+                          >
+                            {page}
+                          </button>
+                        </li>
+                      )
+                    )}
+                  </ul>
+                </nav>
+              </div>
             </div>
           </div>
         </div>

@@ -5,8 +5,6 @@
       "fullName": "Admin FastFood",
       "email": "admin01@gmail.com",
       "password": "123456",
-      "email": "mom01@gmail.com",
-      "password": "11111111",
       "phone": "0909123456",
       "address": "123 Lê Lợi, TP.HCM",
       "role": "admin",
@@ -533,7 +531,7 @@
         }
       ],
       "totalAmount": 208024,
-      "status": "completed",
+      "status": "cancelled",
       "createdAt": "2025-11-07T03:31:57.077Z"
     },
     {

@@ -1,66 +1,98 @@
 import axios from "axios";
-import { useEffect, useState } from "react"
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 export const OrderPage = () => {
-  const [allOrder, setAllOrder] = useState({});
+  const [allOrder, setAllOrder] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const ordersPerPage = 5;
+
   const userId = localStorage.getItem("userId");
 
   const fetchAllOrder = async () => {
-    const res = await axios.get(`http://localhost:5000/orders?user_id=${userId}`);
+    const res = await axios.get(
+      `http://localhost:5000/orders?user_id=${userId}`
+    );
     setAllOrder(res.data);
-  }
+  };
 
   useEffect(() => {
     fetchAllOrder();
-  }, [])
+  }, []);
 
-  function capitalize(str) {
-    if (!str) return "";
-    return str.charAt(0).toUpperCase() + str.slice(1);
-  }
+  const capitalize = (str) =>
+    str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
+
+  // ========= PHÂN TRANG ==========
+  const totalOrders = Object.values(allOrder);
+  const totalPages = Math.ceil(totalOrders.length / ordersPerPage);
+  const indexOfLastOrder = currentPage * ordersPerPage;
+  const indexOfFirstOrder = indexOfLastOrder - ordersPerPage;
+  const currentOrders = totalOrders.slice(indexOfFirstOrder, indexOfLastOrder);
+
+  const handlePageChange = (pageNumber) => {
+    if (pageNumber >= 1 && pageNumber <= totalPages) {
+      setCurrentPage(pageNumber);
+    }
+  };
+  // ===============================
 
   return (
-    <div className="bg-white shadow-md rounded-2xl p-6 mt-10" style={{ display: "flex", justifyContent: "center", flexDirection: "column", marginBottom: "200px" }}>
-      <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center" style={{ paddingTop: "50px" }}>Order List</h2>
+    <div
+      className="bg-white shadow-md rounded-2xl p-6 mt-10"
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        flexDirection: "column",
+        marginBottom: "200px",
+      }}
+    >
+      <h2
+        className="text-2xl fw-bold text-center mb-4"
+        style={{ paddingTop: "40px" }}
+      >
+        Order List
+      </h2>
 
-      <table className="w-full border-collapse text-center">
-        <thead>
-          <tr className="bg-gray-100 text-gray-700">
-            <th className="p-3 border">Order ID</th>
-            <th className="p-3 border">Customer</th>
-            <th className="p-3 border">Total Amount</th>
-            <th className="p-3 border">Status</th>
-            <th className="p-3 border">Created At</th>
-            <th className="p-3 border text-center">Action</th>
+      <table className="table table-bordered table-striped text-center align-middle">
+        <thead className="table-light">
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
-          {Object.values(allOrder).map((o) => (
-            <tr key={o.id} className="hover:bg-gray-50">
-              <td className="p-3 border font-medium">{o.id}</td>
-              <td className="p-3 border">{o.userInfo.fullName}</td>
-              <td className="p-3 border">{o.totalAmount}</td>
-              <td className="p-3 border">
-                <button
-                  style={{ borderRadius: "5px" }}
-                  className={`px-3 py-1 rounded-full text-sm font-semibold 
-                    ${o.status === "pending" && "btn btn-info text-yellow-700"}
-                    ${o.status === "processing" && "btn btn-warning text-white"}
-                    ${o.status === "completed" && "btn btn-success text-green-700"}
-                    ${o.status === "canceled" && "btn btn-danger text-red-700"}
-                    `}
+          {currentOrders.map((o) => (
+            <tr key={o.id}>
+              <td className="fw-semibold">{o.id}</td>
+              <td>{o.userInfo.fullName}</td>
+              <td>{o.totalAmount}</td>
+              <td>
+                <span
+                  className={`badge rounded-pill px-3 py-2 text-capitalize ${
+                    o.status === "pending"
+                      ? "bg-warning text-dark"
+                      : o.status === "processing"
+                      ? "bg-info text-dark"
+                      : o.status === "completed"
+                      ? "bg-success"
+                      : o.status === "canceled"
+                      ? "bg-danger"
+                      : "bg-secondary"
+                  }`}
                 >
                   {capitalize(o.status)}
-                </button>
+                </span>
               </td>
-              <td className="p-3 border">
-                {new Date(o.createdAt).toLocaleString("vi-VN")}
-              </td>
-              <td className="p-3 border text-center">
+              <td>{new Date(o.createdAt).toLocaleString("vi-VN")}</td>
+              <td>
                 <Link
                   to={`/order/${o.id}`}
-                  className="text-blue-600 hover:underline"
+                  className="btn btn-outline-primary btn-sm"
                 >
                   View Detail
                 </Link>
@@ -69,6 +101,48 @@ export const OrderPage = () => {
           ))}
         </tbody>
       </table>
+
+      {/* ========= PHÂN TRANG NÚT KIỂU BẠN GỬI ========= */}
+      {totalPages > 1 && (
+        <div
+          className="pagination-container"
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "10px",
+            marginTop: "30px",
+          }}
+        >
+          <button
+            className="btn btn-light"
+            disabled={currentPage === 1}
+            onClick={() => handlePageChange(currentPage - 1)}
+          >
+            «
+          </button>
+
+          {[...Array(totalPages)].map((_, index) => (
+            <button
+              key={index}
+              className={`btn ${
+                currentPage === index + 1 ? "btn-primary" : "btn-light"
+              }`}
+              onClick={() => handlePageChange(index + 1)}
+            >
+              {index + 1}
+            </button>
+          ))}
+
+          <button
+            className="btn btn-light"
+            disabled={currentPage === totalPages}
+            onClick={() => handlePageChange(currentPage + 1)}
+          >
+            »
+          </button>
+        </div>
+      )}
     </div>
   );
-}
+};
