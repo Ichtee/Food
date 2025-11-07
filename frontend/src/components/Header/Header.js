@@ -403,6 +403,9 @@ export const Header = () => {
                                   <a href="/profile">Profile</a>
                                 </li>
                                 <li>
+                                  <a href="/order">Order</a>
+                                </li>
+                                <li>
                                   <a
                                     href="#"
                                     onClick={(e) => {

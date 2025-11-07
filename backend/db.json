@@ -35,6 +35,20 @@
       "dateOfBirth": "1998-03-22",
       "gender": "Female",
       "otpList": []
+    },
+    {
+      "id": "u3",
+      "fullName": "trần anh dũng",
+      "email": "testUser@gmail.com",
+      "password": "123456",
+      "phone": "0123456789",
+      "address": "không có",
+      "role": "user",
+      "image": "",
+      "status": true,
+      "dateOfBirth": "2004-01-30",
+      "gender": "Male",
+      "otpList": []
     }
   ],
   "categories": [
@@ -69,7 +83,7 @@
       "name": "Classic Beef",
       "price": 89000,
       "stock": 50,
-      "image": "https://www.allrecipes.com/thmb/8fe_5pLNz2eHcpknNhL52fdq5hE=/0x512/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/25473-the-perfect-basic-burger-DDMFS-4x3-56eaba3833fd4a26a82755bcd0be0c54.jpg",
+      "image": "https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480/img/recipe/ras/Assets/11db0425-c513-4006-a402-e7509d82bcb9/Derivates/99947aea-eed5-44ee-b283-b6271fc810d5.jpg",
       "description": "A juicy beef patty with fresh lettuce, tomato, and cheese in a toasted bun.",
       "categoryId": "c1"
     },
@@ -87,7 +101,7 @@
       "name": "Spicy Chicken",
       "price": 99000,
       "stock": 60,
-      "image": "https://www.thespruceeats.com/thmb/0owAU6guBi5_VR9Zttiqw7L6iCE=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/spicy-fried-chicken-sandwich-5220981-hero-01-f742363e943f4fc1aff902da3342765a.jpg",
+      "image": "https://i.ytimg.com/vi/XnLWBoZn710/maxresdefault.jpg",
       "description": "Crispy fried chicken fillet with spicy mayo and fresh lettuce.",
       "categoryId": "c1"
     },
@@ -492,8 +506,92 @@
         }
       ],
       "totalAmount": 340024,
-      "status": "pending",
+      "status": "processing",
       "createdAt": "2025-11-01T15:18:31.443Z"
+    },
+    {
+      "id": "o5",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p1",
+          "price": 89000,
+          "stock": 1
+        },
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        },
+        {
+          "product_id": "p3",
+          "price": 99000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 297024,
+      "status": "completed",
+      "createdAt": "2025-11-07T03:30:32.776Z"
+    },
+    {
+      "id": "o6",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [],
+      "totalAmount": 24,
+      "status": "canceled",
+      "createdAt": "2025-11-07T03:39:14.397Z"
+    },
+    {
+      "id": "o7",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "Nguyễn Quang Thuấn",
+        "phone": "0961378056",
+        "address": "Hà Nội",
+        "note": "Ít rau"
+      },
+      "products": [
+        {
+          "product_id": "p3",
+          "price": 99000,
+          "stock": 3
+        }
+      ],
+      "totalAmount": 297024,
+      "status": "pending",
+      "createdAt": "2025-11-07T03:43:02.646Z"
+    },
+    {
+      "id": "o8",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "a",
+        "phone": "0961378056",
+        "address": "n",
+        "note": "c"
+      },
+      "products": [
+        {
+          "product_id": "p3",
+          "price": 99000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 99024,
+      "status": "pending",
+      "createdAt": "2025-11-07T04:24:01.934Z"
     }
   ]
 }
