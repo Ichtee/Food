@@ -3,8 +3,6 @@
     {
       "id": "u1",
       "fullName": "Admin FastFood",
-      "email": "admin01@gmail.com",
-      "password": "123456",
       "email": "mom01@gmail.com",
       "password": "11111111",
       "phone": "0909123456",
@@ -715,6 +713,26 @@
       "totalAmount": 99024,
       "status": "completed",
       "createdAt": "2025-11-07T05:08:29.558Z"
+    },
+    {
+      "id": "o15",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "sdf",
+        "phone": "3453425",
+        "address": "dfads",
+        "note": "dfgdsfgfdbcx"
+      },
+      "products": [
+        {
+          "product_id": "p4",
+          "price": 95000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 95024,
+      "status": "pending",
+      "createdAt": "2025-11-07T17:20:02.971Z"
     }
   ]
 }

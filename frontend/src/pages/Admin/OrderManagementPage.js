@@ -64,6 +64,15 @@ export const OrderManagementPage = () => {
   const applyFilters = (orderData = orders) => {
     let filtered = [...orderData];
 
+    // Chỉ lấy đơn hàng trong ngày hiện tại
+    const today = new Date();
+    filtered = filtered.filter(order => {
+      const orderDate = new Date(order.createdAt);
+      return orderDate.getDate() === today.getDate() &&
+             orderDate.getMonth() === today.getMonth() &&
+             orderDate.getFullYear() === today.getFullYear();
+    });
+
     // Lọc theo search text
     if (filters.search.trim()) {
       const searchText = filters.search.toLowerCase().trim();
@@ -216,88 +225,114 @@ export const OrderManagementPage = () => {
         }}
       />
       <div className="container">
-        <div className="d-flex justify-content-between align-items-center mb-4">
-          <h2 style={{ 
-            color: "#2c3e50",
-            fontWeight: "600",
-            margin: "0"
-          }}>Order Management</h2>
-          <div className="d-flex gap-3">
-            <div className="stat-card" style={{
-              backgroundColor: "#fff",
-              padding: "15px 25px",
-              borderRadius: "10px",
-              boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
-              textAlign: "center"
-            }}>
-              <h5 style={{ color: "#7f8c8d", margin: "0 0 5px 0" }}>Total Orders</h5>
-              <h3 style={{ color: "#2c3e50", margin: "0" }}>
-                {orders.filter(order => {
-                  const orderDate = new Date(order.createdAt);
-                  const today = new Date();
-                  return orderDate.getDate() === today.getDate() &&
-                         orderDate.getMonth() === today.getMonth() &&
-                         orderDate.getFullYear() === today.getFullYear();
-                }).length}
-              </h3>
-            </div>
-            <div className="stat-card" style={{
-              backgroundColor: "#fff3e0",
-              padding: "15px 25px",
-              borderRadius: "10px",
-              boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
-              textAlign: "center"
-            }}>
-              <h5 style={{ color: "#7f8c8d", margin: "0 0 5px 0" }}>Pending Orders</h5>
-              <h3 style={{ color: "#f39c12", margin: "0" }}>
-                {orders.filter(order => {
-                  const orderDate = new Date(order.createdAt);
-                  const today = new Date();
-                  return orderDate.getDate() === today.getDate() &&
-                         orderDate.getMonth() === today.getMonth() &&
-                         orderDate.getFullYear() === today.getFullYear() &&
-                         order.status === 'pending';
-                }).length}
-              </h3>
-            </div>
-            <div className="stat-card" style={{
-              backgroundColor: "#e8f5e9",
-              padding: "15px 25px",
-              borderRadius: "10px",
-              boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
-              textAlign: "center"
-            }}>
-              <h5 style={{ color: "#7f8c8d", margin: "0 0 5px 0" }}>Completed Orders</h5>
-              <h3 style={{ color: "#27ae60", margin: "0" }}>
-                {orders.filter(order => {
-                  const orderDate = new Date(order.createdAt);
-                  const today = new Date();
-                  return orderDate.getDate() === today.getDate() &&
-                         orderDate.getMonth() === today.getMonth() &&
-                         orderDate.getFullYear() === today.getFullYear() &&
-                         order.status === 'completed';
-                }).length}
-              </h3>
-            </div>
-            <div className="stat-card" style={{
-              backgroundColor: "#ffebee",
-              padding: "15px 25px",
-              borderRadius: "10px",
-              boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
-              textAlign: "center"
-            }}>
-              <h5 style={{ color: "#7f8c8d", margin: "0 0 5px 0" }}>Cancelled Orders</h5>
-              <h3 style={{ color: "#e74c3c", margin: "0" }}>
-                {orders.filter(order => {
-                  const orderDate = new Date(order.createdAt);
-                  const today = new Date();
-                  return orderDate.getDate() === today.getDate() &&
-                         orderDate.getMonth() === today.getMonth() &&
-                         orderDate.getFullYear() === today.getFullYear() &&
-                         order.status === 'cancelled';
-                }).length}
-              </h3>
-            </div>
+        <h2 style={{ 
+          color: "#2c3e50",
+          fontWeight: "600",
+          margin: "0",
+          marginBottom: "30px",
+          fontSize: "2.5rem",
+          textAlign: "center"
+        }}>Order Management</h2>
+
+        <div className="d-flex justify-content-center gap-4 mb-5">
+          <div className="stat-card" style={{
+            backgroundColor: "#fff",
+            padding: "20px 30px",
+            borderRadius: "12px",
+            boxShadow: "0 4px 6px rgba(0,0,0,0.05)",
+            textAlign: "center",
+            minWidth: "200px"
+          }}>
+            <h5 style={{ color: "#7f8c8d", margin: "0 0 8px 0", fontSize: "1rem" }}>Total Orders</h5>
+            <h3 style={{ color: "#2c3e50", margin: "0", fontSize: "1.8rem" }}>
+              {orders.filter(order => {
+                const orderDate = new Date(order.createdAt);
+                const today = new Date();
+                return orderDate.getDate() === today.getDate() &&
+                       orderDate.getMonth() === today.getMonth() &&
+                       orderDate.getFullYear() === today.getFullYear();
+              }).length}
+            </h3>
+          </div>
+          <div className="stat-card" style={{
+            backgroundColor: "#fff3e0",
+            padding: "20px 30px",
+            borderRadius: "12px",
+            boxShadow: "0 4px 6px rgba(0,0,0,0.05)",
+            textAlign: "center",
+            minWidth: "200px"
+          }}>
+            <h5 style={{ color: "#7f8c8d", margin: "0 0 8px 0", fontSize: "1rem" }}>Pending Orders</h5>
+            <h3 style={{ color: "#f39c12", margin: "0", fontSize: "1.8rem" }}>
+              {orders.filter(order => {
+                const orderDate = new Date(order.createdAt);
+                const today = new Date();
+                return orderDate.getDate() === today.getDate() &&
+                       orderDate.getMonth() === today.getMonth() &&
+                       orderDate.getFullYear() === today.getFullYear() &&
+                       order.status === 'pending';
+              }).length}
+            </h3>
+          </div>
+          <div className="stat-card" style={{
+            backgroundColor: "#e3f2fd",
+            padding: "20px 30px",
+            borderRadius: "12px",
+            boxShadow: "0 4px 6px rgba(0,0,0,0.05)",
+            textAlign: "center",
+            minWidth: "200px"
+          }}>
+            <h5 style={{ color: "#7f8c8d", margin: "0 0 8px 0", fontSize: "1rem" }}>Processing Orders</h5>
+            <h3 style={{ color: "#3498db", margin: "0", fontSize: "1.8rem" }}>
+              {orders.filter(order => {
+                const orderDate = new Date(order.createdAt);
+                const today = new Date();
+                return orderDate.getDate() === today.getDate() &&
+                       orderDate.getMonth() === today.getMonth() &&
+                       orderDate.getFullYear() === today.getFullYear() &&
+                       order.status === 'processing';
+              }).length}
+            </h3>
+          </div>
+          <div className="stat-card" style={{
+            backgroundColor: "#e8f5e9",
+            padding: "20px 30px",
+            borderRadius: "12px",
+            boxShadow: "0 4px 6px rgba(0,0,0,0.05)",
+            textAlign: "center",
+            minWidth: "200px"
+          }}>
+            <h5 style={{ color: "#7f8c8d", margin: "0 0 8px 0", fontSize: "1rem" }}>Completed Orders</h5>
+            <h3 style={{ color: "#27ae60", margin: "0", fontSize: "1.8rem" }}>
+              {orders.filter(order => {
+                const orderDate = new Date(order.createdAt);
+                const today = new Date();
+                return orderDate.getDate() === today.getDate() &&
+                       orderDate.getMonth() === today.getMonth() &&
+                       orderDate.getFullYear() === today.getFullYear() &&
+                       order.status === 'completed';
+              }).length}
+            </h3>
+          </div>
+          <div className="stat-card" style={{
+            backgroundColor: "#ffebee",
+            padding: "20px 30px",
+            borderRadius: "12px",
+            boxShadow: "0 4px 6px rgba(0,0,0,0.05)",
+            textAlign: "center",
+            minWidth: "200px"
+          }}>
+            <h5 style={{ color: "#7f8c8d", margin: "0 0 8px 0", fontSize: "1rem" }}>Cancelled Orders</h5>
+            <h3 style={{ color: "#e74c3c", margin: "0", fontSize: "1.8rem" }}>
+              {orders.filter(order => {
+                const orderDate = new Date(order.createdAt);
+                const today = new Date();
+                return orderDate.getDate() === today.getDate() &&
+                       orderDate.getMonth() === today.getMonth() &&
+                       orderDate.getFullYear() === today.getFullYear() &&
+                       order.status === 'cancelled';
+              }).length}
+            </h3>
           </div>
         </div>
 
