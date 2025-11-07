@@ -10,7 +10,8 @@ export const OrderManagementPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [ordersPerPage] = useState(10);
   const [filters, setFilters] = useState({
-    status: "all"
+    status: "all",
+    search: ""
   });
 
   // WebSocket connection setup
@@ -62,6 +63,17 @@ export const OrderManagementPage = () => {
   // Áp dụng bộ lọc
   const applyFilters = (orderData = orders) => {
     let filtered = [...orderData];
+
+    // Lọc theo search text
+    if (filters.search.trim()) {
+      const searchText = filters.search.toLowerCase().trim();
+      filtered = filtered.filter(order => 
+        order.id.toString().toLowerCase().includes(searchText) ||
+        order.userInfo.fullName.toLowerCase().includes(searchText) ||
+        order.userInfo.phone.toLowerCase().includes(searchText) ||
+        order.status.toLowerCase().includes(searchText)
+      );
+    }
 
     // Lọc theo trạng thái
     if (filters.status !== "all") {
@@ -219,7 +231,15 @@ export const OrderManagementPage = () => {
               textAlign: "center"
             }}>
               <h5 style={{ color: "#7f8c8d", margin: "0 0 5px 0" }}>Total Orders</h5>
-              <h3 style={{ color: "#2c3e50", margin: "0" }}>{filteredOrders.length}</h3>
+              <h3 style={{ color: "#2c3e50", margin: "0" }}>
+                {orders.filter(order => {
+                  const orderDate = new Date(order.createdAt);
+                  const today = new Date();
+                  return orderDate.getDate() === today.getDate() &&
+                         orderDate.getMonth() === today.getMonth() &&
+                         orderDate.getFullYear() === today.getFullYear();
+                }).length}
+              </h3>
             </div>
             <div className="stat-card" style={{
               backgroundColor: "#fff3e0",
@@ -229,7 +249,16 @@ export const OrderManagementPage = () => {
               textAlign: "center"
             }}>
               <h5 style={{ color: "#7f8c8d", margin: "0 0 5px 0" }}>Pending Orders</h5>
-              <h3 style={{ color: "#f39c12", margin: "0" }}>{filteredOrders.filter(order => order.status === 'pending').length}</h3>
+              <h3 style={{ color: "#f39c12", margin: "0" }}>
+                {orders.filter(order => {
+                  const orderDate = new Date(order.createdAt);
+                  const today = new Date();
+                  return orderDate.getDate() === today.getDate() &&
+                         orderDate.getMonth() === today.getMonth() &&
+                         orderDate.getFullYear() === today.getFullYear() &&
+                         order.status === 'pending';
+                }).length}
+              </h3>
             </div>
             <div className="stat-card" style={{
               backgroundColor: "#e8f5e9",
@@ -239,7 +268,16 @@ export const OrderManagementPage = () => {
               textAlign: "center"
             }}>
               <h5 style={{ color: "#7f8c8d", margin: "0 0 5px 0" }}>Completed Orders</h5>
-              <h3 style={{ color: "#27ae60", margin: "0" }}>{filteredOrders.filter(order => order.status === 'completed').length}</h3>
+              <h3 style={{ color: "#27ae60", margin: "0" }}>
+                {orders.filter(order => {
+                  const orderDate = new Date(order.createdAt);
+                  const today = new Date();
+                  return orderDate.getDate() === today.getDate() &&
+                         orderDate.getMonth() === today.getMonth() &&
+                         orderDate.getFullYear() === today.getFullYear() &&
+                         order.status === 'completed';
+                }).length}
+              </h3>
             </div>
             <div className="stat-card" style={{
               backgroundColor: "#ffebee",
@@ -249,54 +287,67 @@ export const OrderManagementPage = () => {
               textAlign: "center"
             }}>
               <h5 style={{ color: "#7f8c8d", margin: "0 0 5px 0" }}>Cancelled Orders</h5>
-              <h3 style={{ color: "#e74c3c", margin: "0" }}>{filteredOrders.filter(order => order.status === 'cancelled').length}</h3>
+              <h3 style={{ color: "#e74c3c", margin: "0" }}>
+                {orders.filter(order => {
+                  const orderDate = new Date(order.createdAt);
+                  const today = new Date();
+                  return orderDate.getDate() === today.getDate() &&
+                         orderDate.getMonth() === today.getMonth() &&
+                         orderDate.getFullYear() === today.getFullYear() &&
+                         order.status === 'cancelled';
+                }).length}
+              </h3>
             </div>
           </div>
         </div>
 
         {/* Filters */}
-        <div style={{ 
-          backgroundColor: "white",
-          padding: "25px",
-          borderRadius: "15px",
-          boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
-          marginBottom: "25px"
-        }}>
-          <h4 style={{ 
-            color: "#2c3e50",
-            marginBottom: "20px",
-            fontSize: "1.2rem",
-            fontWeight: "500"
-          }}>Filters</h4>
-          <div className="row">
-            <div className="col-md-4">
-              <div className="form-group">
-                <label style={{ 
-                  color: "#7f8c8d",
-                  marginBottom: "8px",
-                  fontSize: "0.9rem"
-                }}>Filter by Status</label>
-                <select
-                  className="form-select"
-                  name="status"
-                  value={filters.status}
-                  onChange={handleFilterChange}
-                  style={{
-                    padding: "12px",
-                    borderRadius: "8px",
-                    border: "1px solid #e0e0e0",
-                    backgroundColor: "#fff"
-                  }}
-                >
-                  <option value="all">All Orders</option>
-                  <option value="pending">Pending</option>
-                  <option value="processing">Processing</option>
-                  <option value="completed">Completed</option>
-                  <option value="cancelled">Cancelled</option>
-                </select>
-              </div>
-            </div>
+        <div className="d-flex justify-content-between align-items-center mb-4">
+          <div className="position-relative" style={{ width: "300px" }}>
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Search orders..."
+              name="search"
+              value={filters.search}
+              onChange={handleFilterChange}
+              style={{
+                padding: "12px",
+                paddingLeft: "40px",
+                borderRadius: "8px",
+                border: "1px solid #e0e0e0",
+                backgroundColor: "#fff",
+                boxShadow: "0 2px 4px rgba(0,0,0,0.05)"
+              }}
+            />
+            <i className="fas fa-search" style={{
+              position: "absolute",
+              left: "15px",
+              top: "50%",
+              transform: "translateY(-50%)",
+              color: "#95a5a6"
+            }}></i>
           </div>
+          <select
+            className="form-select"
+            name="status"
+            value={filters.status}
+            onChange={handleFilterChange}
+            style={{
+              padding: "12px",
+              borderRadius: "8px",
+              border: "1px solid #e0e0e0",
+              backgroundColor: "#fff",
+              width: "200px",
+              boxShadow: "0 2px 4px rgba(0,0,0,0.05)"
+            }}
+          >
+            <option value="all">All Orders</option>
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
         </div>
 
         <div className="row">

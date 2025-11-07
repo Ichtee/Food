@@ -446,7 +446,7 @@
         }
       ],
       "totalAmount": 398024,
-      "status": "processing",
+      "status": "completed",
       "createdAt": "2025-11-01T15:09:42.347Z"
     },
     {
@@ -476,7 +476,7 @@
         }
       ],
       "totalAmount": 398024,
-      "status": "pending",
+      "status": "completed",
       "createdAt": "2025-11-01T15:13:29.947Z"
     },
     {
@@ -506,7 +506,7 @@
         }
       ],
       "totalAmount": 340024,
-      "status": "pending",
+      "status": "completed",
       "createdAt": "2025-11-01T15:18:31.443Z"
     },
     {
@@ -531,7 +531,7 @@
         }
       ],
       "totalAmount": 208024,
-      "status": "processing",
+      "status": "completed",
       "createdAt": "2025-11-07T03:31:57.077Z"
     },
     {
@@ -551,7 +551,7 @@
         }
       ],
       "totalAmount": 109024,
-      "status": "pending",
+      "status": "completed",
       "createdAt": "2025-11-07T03:52:51.863Z"
     },
     {
@@ -571,7 +571,7 @@
         }
       ],
       "totalAmount": 99024,
-      "status": "processing",
+      "status": "completed",
       "createdAt": "2025-11-07T03:53:01.703Z"
     },
     {
@@ -591,7 +591,7 @@
         }
       ],
       "totalAmount": 109024,
-      "status": "pending",
+      "status": "completed",
       "createdAt": "2025-11-07T04:19:30.478Z"
     },
     {
@@ -631,7 +631,7 @@
         }
       ],
       "totalAmount": 109024,
-      "status": "processing",
+      "status": "completed",
       "createdAt": "2025-11-07T04:20:54.757Z"
     },
     {
@@ -671,7 +671,7 @@
         }
       ],
       "totalAmount": 109024,
-      "status": "pending",
+      "status": "completed",
       "createdAt": "2025-11-07T04:23:09.814Z"
     },
     {
@@ -693,6 +693,26 @@
       "totalAmount": 89024,
       "status": "cancelled",
       "createdAt": "2025-11-07T04:25:01.129Z"
+    },
+    {
+      "id": "o14",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p3",
+          "price": 99000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 99024,
+      "status": "completed",
+      "createdAt": "2025-11-07T05:08:29.558Z"
     }
   ]
 }
