@@ -56,7 +56,6 @@ export default function ChangePassword() {
       return;
     }
 
-    // Check current password matches the loaded user
     if (user.password !== currentPassword) {
       setError("Current password is incorrect");
       return;
@@ -78,7 +77,6 @@ export default function ChangePassword() {
       setNewPassword("");
       setConfirmPassword("");
 
-      // Redirect to profile after 2 seconds
       setTimeout(() => {
         navigate("/profile");
       }, 2000);
@@ -117,7 +115,6 @@ export default function ChangePassword() {
         padding: "80px 20px 40px",
       }}
     >
-      {/* Dark overlay */}
       <div
         style={{
           position: "absolute",
@@ -145,7 +142,6 @@ export default function ChangePassword() {
             boxShadow: "0 10px 30px rgba(0, 0, 0, 0.3)",
           }}
         >
-          {/* Header */}
           <div style={{ textAlign: "center", marginBottom: "30px" }}>
             <div
               style={{
@@ -178,7 +174,6 @@ export default function ChangePassword() {
             </p>
           </div>
 
-          {/* Notifications */}
           {error && (
             <div
               style={{
@@ -211,7 +206,6 @@ export default function ChangePassword() {
             </div>
           )}
 
-          {/* Change password form */}
           <form onSubmit={handleChangePassword}>
             <div style={{ marginBottom: "20px" }}>
               <label
@@ -309,7 +303,6 @@ export default function ChangePassword() {
               />
             </div>
 
-            {/* Buttons */}
             <div style={{ display: "flex", gap: "10px" }}>
               <button
                 type="submit"

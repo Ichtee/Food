@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 export const UserPage = () => {
   const [users, setUsers] = useState([]);
@@ -17,6 +18,9 @@ export const UserPage = () => {
     gender: "Male",
   });
   const [isEditing, setIsEditing] = useState(false);
+  const userId = localStorage.getItem("userId");
+  const userRole = localStorage.getItem("userRole");
+  const navigate = useNavigate();
 
   // Lấy danh sách user
   const loadUsers = async () => {
@@ -25,6 +29,12 @@ export const UserPage = () => {
   };
 
   useEffect(() => {
+    if (!userId && !(userRole === "admin")) {
+      alert("Please login with admin account");
+      navigate("/login");
+      return;
+    }
+
     loadUsers();
   }, []);
 
@@ -99,177 +109,181 @@ export const UserPage = () => {
   };
 
   return (
-    <div
-      className="shopping-checkout-section ptb-100"
-      style={{ paddingTop: "100px" }}
-    >
-      <div className="container">
-        <div className="row">
-          {/* Cột form */}
-          <div className="col-lg-4 col-md-6">
-            <div className="checkout-form-row">
-              <h3 className="heading-medium">
-                {isEditing ? "Cập nhật người dùng" : "Thêm người dùng mới"}
-              </h3>
-              <div className="form-group">
-                <input
-                  type="text"
-                  className="form-controllar"
-                  name="fullName"
-                  placeholder="Họ tên"
-                  value={formData.fullName}
-                  onChange={handleChange}
-                />
+    <>
+      {(userId && (userRole === "admin")) && (
+        <div
+          className="shopping-checkout-section ptb-100"
+          style={{ paddingTop: "100px" }}
+        >
+          <div className="container">
+            <div className="row">
+              {/* Cột form */}
+              <div className="col-lg-4 col-md-6">
+                <div className="checkout-form-row">
+                  <h3 className="heading-medium">
+                    {isEditing ? "Cập nhật người dùng" : "Thêm người dùng mới"}
+                  </h3>
+                  <div className="form-group">
+                    <input
+                      type="text"
+                      className="form-controllar"
+                      name="fullName"
+                      placeholder="Họ tên"
+                      value={formData.fullName}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <input
+                      type="email"
+                      className="form-controllar"
+                      name="email"
+                      placeholder="Email"
+                      value={formData.email}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <input
+                      type="password"
+                      className="form-controllar"
+                      name="password"
+                      placeholder="Mật khẩu"
+                      value={formData.password}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <input
+                      type="text"
+                      className="form-controllar"
+                      name="phone"
+                      placeholder="Số điện thoại"
+                      value={formData.phone}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <input
+                      type="text"
+                      className="form-controllar"
+                      name="address"
+                      placeholder="Địa chỉ"
+                      value={formData.address}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <input
+                      type="text"
+                      className="form-controllar"
+                      name="image"
+                      placeholder="Đường dẫn ảnh (URL)"
+                      value={formData.image}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>Ngày sinh:</label>
+                    <input
+                      type="date"
+                      className="form-controllar"
+                      name="dateOfBirth"
+                      value={formData.dateOfBirth}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>Giới tính:</label>
+                    <select
+                      className="form-controllar"
+                      name="gender"
+                      value={formData.gender}
+                      onChange={handleChange}
+                    >
+                      <option value="Male">Nam</option>
+                      <option value="Female">Nữ</option>
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label>Vai trò:</label>
+                    <select
+                      className="form-controllar"
+                      name="role"
+                      value={formData.role}
+                      onChange={handleChange}
+                    >
+                      <option value="user">User</option>
+                      <option value="admin">Admin</option>
+                    </select>
+                  </div>
+                  <div className="text-center">
+                    <button className="btn btn-default" onClick={handleSubmit}>
+                      {isEditing ? "Cập nhật" : "Thêm mới"}
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div className="form-group">
-                <input
-                  type="email"
-                  className="form-controllar"
-                  name="email"
-                  placeholder="Email"
-                  value={formData.email}
-                  onChange={handleChange}
-                />
-              </div>
-              <div className="form-group">
-                <input
-                  type="password"
-                  className="form-controllar"
-                  name="password"
-                  placeholder="Mật khẩu"
-                  value={formData.password}
-                  onChange={handleChange}
-                />
-              </div>
-              <div className="form-group">
-                <input
-                  type="text"
-                  className="form-controllar"
-                  name="phone"
-                  placeholder="Số điện thoại"
-                  value={formData.phone}
-                  onChange={handleChange}
-                />
-              </div>
-              <div className="form-group">
-                <input
-                  type="text"
-                  className="form-controllar"
-                  name="address"
-                  placeholder="Địa chỉ"
-                  value={formData.address}
-                  onChange={handleChange}
-                />
-              </div>
-              <div className="form-group">
-                <input
-                  type="text"
-                  className="form-controllar"
-                  name="image"
-                  placeholder="Đường dẫn ảnh (URL)"
-                  value={formData.image}
-                  onChange={handleChange}
-                />
-              </div>
-              <div className="form-group">
-                <label>Ngày sinh:</label>
-                <input
-                  type="date"
-                  className="form-controllar"
-                  name="dateOfBirth"
-                  value={formData.dateOfBirth}
-                  onChange={handleChange}
-                />
-              </div>
-              <div className="form-group">
-                <label>Giới tính:</label>
-                <select
-                  className="form-controllar"
-                  name="gender"
-                  value={formData.gender}
-                  onChange={handleChange}
-                >
-                  <option value="Male">Nam</option>
-                  <option value="Female">Nữ</option>
-                </select>
-              </div>
-              <div className="form-group">
-                <label>Vai trò:</label>
-                <select
-                  className="form-controllar"
-                  name="role"
-                  value={formData.role}
-                  onChange={handleChange}
-                >
-                  <option value="user">User</option>
-                  <option value="admin">Admin</option>
-                </select>
-              </div>
-              <div className="text-center">
-                <button className="btn btn-default" onClick={handleSubmit}>
-                  {isEditing ? "Cập nhật" : "Thêm mới"}
-                </button>
-              </div>
-            </div>
-          </div>
 
-          {/* Cột bảng danh sách */}
-          <div className="col-lg-8 col-md-6">
-            <div
-              className="cart-total-area"
-              style={{ backgroundColor: "white", padding: "20px" }}
-            >
-              <h3 className="heading-medium">Danh sách người dùng</h3>
-              <table className="shop-table table">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Tên</th>
-                    <th>Email</th>
-                    <th>Số điện thoại</th>
-                    <th>Vai trò</th>
-                    <th>Hành động</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {users.map((u) => (
-                    <tr key={u.id}>
-                      <td>{u.id}</td>
-                      <td>{u.fullName}</td>
-                      <td>{u.email}</td>
-                      <td>{u.phone || "Chưa có"}</td>{" "}
-                      {/* Nếu chưa nhập thì hiển thị “Chưa có” */}
-                      <td>{u.role}</td>
-                      <td>
-                        <button
-                          className="btn btn-sm btn-warning me-2"
-                          onClick={() => handleEdit(u)}
-                        >
-                          Sửa
-                        </button>
-                        <button
-                          className="btn btn-sm btn-danger"
-                          onClick={() => handleDelete(u.id)}
-                        >
-                          Xoá
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
+              {/* Cột bảng danh sách */}
+              <div className="col-lg-8 col-md-6">
+                <div
+                  className="cart-total-area"
+                  style={{ backgroundColor: "white", padding: "20px" }}
+                >
+                  <h3 className="heading-medium">Danh sách người dùng</h3>
+                  <table className="shop-table table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Tên</th>
+                        <th>Email</th>
+                        <th>Số điện thoại</th>
+                        <th>Vai trò</th>
+                        <th>Hành động</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {users.map((u) => (
+                        <tr key={u.id}>
+                          <td>{u.id}</td>
+                          <td>{u.fullName}</td>
+                          <td>{u.email}</td>
+                          <td>{u.phone || "Chưa có"}</td>{" "}
+                          {/* Nếu chưa nhập thì hiển thị “Chưa có” */}
+                          <td>{u.role}</td>
+                          <td>
+                            <button
+                              className="btn btn-sm btn-warning me-2"
+                              onClick={() => handleEdit(u)}
+                            >
+                              Sửa
+                            </button>
+                            <button
+                              className="btn btn-sm btn-danger"
+                              onClick={() => handleDelete(u.id)}
+                            >
+                              Xoá
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
 
-                  {users.length === 0 && (
-                    <tr>
-                      <td colSpan="6" className="text-center">
-                        Chưa có người dùng nào.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
+                      {users.length === 0 && (
+                        <tr>
+                          <td colSpan="6" className="text-center">
+                            Chưa có người dùng nào.
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 };

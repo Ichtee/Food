@@ -48,7 +48,7 @@ export default function Login() {
       window.dispatchEvent(new Event("userLogin"));
       window.dispatchEvent(new Event("auth:changed"));
 
-      alert("Login successful!");
+     
 
       if (user.role === "admin") {
         navigate("/dashboard");
@@ -216,9 +216,6 @@ export default function Login() {
 
             <div
               style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
                 marginBottom: "25px",
               }}
             >
@@ -226,17 +223,6 @@ export default function Login() {
                 <input type="checkbox" style={{ marginRight: "6px" }} />
                 <span style={{ fontSize: "14px", color: "#666" }}>Remember me</span>
               </label>
-              <Link
-                to="/forgot-password"
-                style={{
-                  color: "#ff6600",
-                  textDecoration: "none",
-                  fontSize: "14px",
-                  fontWeight: "600",
-                }}
-              >
-                Forgot password?
-              </Link>
             </div>
 
             <button

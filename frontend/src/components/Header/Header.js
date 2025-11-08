@@ -130,7 +130,7 @@ export const Header = () => {
         style={{ backgroundColor: "#181818", position: "sticky" }}
       >
         <div className="navigation-area">
-          <div className="container">
+          <div className="container" style={{maxWidth: "1400px"}}>
             <div className="row">
               <div className="col-12">
                 <div className="site-navigation">

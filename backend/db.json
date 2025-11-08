@@ -3,8 +3,8 @@
     {
       "id": "u1",
       "fullName": "Admin FastFood",
-      "email": "mom01@gmail.com",
-      "password": "11111111",
+      "email": "admin01@gmail.com",
+      "password": "123456",
       "phone": "0909123456",
       "address": "123 Lê Lợi, TP.HCM",
       "role": "admin",
@@ -416,7 +416,7 @@
         }
       ],
       "totalAmount": 155000,
-      "status": "pending",
+      "status": "completed",
       "createdAt": "2025-10-20T10:30:00"
     },
     {
@@ -446,7 +446,7 @@
         }
       ],
       "totalAmount": 398024,
-      "status": "pending",
+      "status": "completed",
       "createdAt": "2025-11-01T15:09:42.347Z"
     },
     {
@@ -476,7 +476,7 @@
         }
       ],
       "totalAmount": 398024,
-      "status": "pending",
+      "status": "completed",
       "createdAt": "2025-11-01T15:13:29.947Z"
     },
     {
@@ -506,7 +506,7 @@
         }
       ],
       "totalAmount": 340024,
-      "status": "processing",
+      "status": "completed",
       "createdAt": "2025-11-01T15:18:31.443Z"
     },
     {
@@ -520,11 +520,6 @@
       },
       "products": [
         {
-          "product_id": "p1",
-          "price": 89000,
-          "stock": 1
-        },
-        {
           "product_id": "p2",
           "price": 109000,
           "stock": 1
@@ -535,52 +530,38 @@
           "stock": 1
         }
       ],
-      "totalAmount": 297024,
-      "status": "completed",
-      "createdAt": "2025-11-07T03:30:32.776Z"
+      "totalAmount": 208024,
+      "status": "cancelled",
+      "createdAt": "2025-11-07T03:31:57.077Z"
     },
     {
       "id": "o6",
       "user_id": "u1",
       "userInfo": {
-        "fullName": "",
+        "fullName": "gdsagsd",
         "phone": "",
         "address": "",
         "note": ""
       },
-      "products": [],
-      "totalAmount": 24,
-      "status": "canceled",
-      "createdAt": "2025-11-07T03:39:14.397Z"
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 109024,
+      "status": "completed",
+      "createdAt": "2025-11-07T03:52:51.863Z"
     },
     {
       "id": "o7",
       "user_id": "u1",
       "userInfo": {
-        "fullName": "Nguyễn Quang Thuấn",
-        "phone": "0961378056",
-        "address": "Hà Nội",
-        "note": "Ít rau"
-      },
-      "products": [
-        {
-          "product_id": "p3",
-          "price": 99000,
-          "stock": 3
-        }
-      ],
-      "totalAmount": 297024,
-      "status": "pending",
-      "createdAt": "2025-11-07T03:43:02.646Z"
-    },
-    {
-      "id": "o8",
-      "user_id": "u1",
-      "userInfo": {
-        "fullName": "a",
-        "phone": "0961378056",
-        "address": "n",
-        "note": "c"
+        "fullName": "dsfzcv",
+        "phone": "",
+        "address": "",
+        "note": ""
       },
       "products": [
         {
@@ -590,8 +571,173 @@
         }
       ],
       "totalAmount": 99024,
+      "status": "completed",
+      "createdAt": "2025-11-07T03:53:01.703Z"
+    },
+    {
+      "id": "o8",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 109024,
+      "status": "completed",
+      "createdAt": "2025-11-07T04:19:30.478Z"
+    },
+    {
+      "id": "o9",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 109024,
+      "status": "cancelled",
+      "createdAt": "2025-11-07T04:19:38.695Z"
+    },
+    {
+      "id": "o10",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 109024,
+      "status": "completed",
+      "createdAt": "2025-11-07T04:20:54.757Z"
+    },
+    {
+      "id": "o11",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 109024,
+      "status": "cancelled",
+      "createdAt": "2025-11-07T04:21:13.813Z"
+    },
+    {
+      "id": "o12",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 109024,
+      "status": "completed",
+      "createdAt": "2025-11-07T04:23:09.814Z"
+    },
+    {
+      "id": "o13",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p1",
+          "price": 89000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 89024,
+      "status": "cancelled",
+      "createdAt": "2025-11-07T04:25:01.129Z"
+    },
+    {
+      "id": "o14",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "",
+        "phone": "",
+        "address": "",
+        "note": ""
+      },
+      "products": [
+        {
+          "product_id": "p3",
+          "price": 99000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 99024,
+      "status": "completed",
+      "createdAt": "2025-11-07T05:08:29.558Z"
+    },
+    {
+      "id": "o15",
+      "user_id": "u1",
+      "userInfo": {
+        "fullName": "Le Van A",
+        "phone": "0123456789",
+        "address": "Hà Nội",
+        "note": "Ít rau"
+      },
+      "products": [
+        {
+          "product_id": "p1",
+          "price": 89000,
+          "stock": 1
+        },
+        {
+          "product_id": "p2",
+          "price": 109000,
+          "stock": 1
+        }
+      ],
+      "totalAmount": 198024,
       "status": "pending",
-      "createdAt": "2025-11-07T04:24:01.934Z"
+      "createdAt": "2025-11-07T18:14:38.300Z"
     }
   ]
 }

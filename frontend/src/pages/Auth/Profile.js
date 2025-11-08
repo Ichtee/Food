@@ -63,8 +63,8 @@ export default function Profile() {
     setError("");
     setSuccess("");
 
-    if (!formData.fullName || !formData.email) {
-      setError("Please fill in all required fields");
+    if (!formData.fullName) {
+      setError("Please fill in the full name field");
       return;
     }
 
@@ -75,7 +75,6 @@ export default function Profile() {
       const updatedUser = {
         ...user,
         fullName: formData.fullName,
-        email: formData.email,
         phone: formData.phone,
         address: formData.address,
         dateOfBirth: formData.dateOfBirth,
@@ -84,11 +83,8 @@ export default function Profile() {
 
       await axios.put(`${API}/${userId}`, updatedUser);
 
-      // Update localStorage
       localStorage.setItem("userName", formData.fullName);
-      localStorage.setItem("userEmail", formData.email);
 
-      // Fire event so Header updates
       window.dispatchEvent(new Event("auth:changed"));
 
       setUser(updatedUser);
@@ -282,22 +278,24 @@ export default function Profile() {
                     fontSize: "14px",
                   }}
                 >
-                  Email <span style={{ color: "#ff6600" }}>*</span>
+                  Email
                 </label>
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  disabled={!isEditing}
+                  disabled={true}
                   style={{
                     width: "100%",
                     padding: "12px",
                     border: "2px solid #e0e0e0",
                     borderRadius: "8px",
                     fontSize: "15px",
-                    backgroundColor: isEditing ? "white" : "#f5f5f5",
+                    backgroundColor: "#f5f5f5",
+                    color: "#666",
                     outline: "none",
+                    cursor: "not-allowed",
                   }}
                 />
               </div>
@@ -450,14 +448,14 @@ export default function Profile() {
                     cursor: "pointer",
                   }}
                 >
-                  Edit
+                   Edit Profile
                 </button>
                 <button
-                  onClick={handleLogout}
+                  onClick={() => navigate("/change-password")}
                   style={{
                     flex: 1,
                     padding: "14px",
-                    backgroundColor: "#dc3545",
+                    backgroundColor: "#17a2b8",
                     color: "white",
                     border: "none",
                     borderRadius: "8px",
@@ -466,7 +464,7 @@ export default function Profile() {
                     cursor: "pointer",
                   }}
                 >
-                  Log out
+                  Change Password
                 </button>
               </>
             ) : (

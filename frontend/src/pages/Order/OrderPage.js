@@ -1,11 +1,12 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export const OrderPage = () => {
   const [allOrder, setAllOrder] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const ordersPerPage = 5;
+  const navigate = useNavigate();
 
   const userId = localStorage.getItem("userId");
 
@@ -13,10 +14,19 @@ export const OrderPage = () => {
     const res = await axios.get(
       `http://localhost:5000/orders?user_id=${userId}`
     );
-    setAllOrder(res.data);
+    setAllOrder(
+      res.data.sort((a, b) => Number(a.id.slice(1)) < Number(b.id.slice(1)) ? 1 : -1)
+    );
   };
 
   useEffect(() => {
+
+    if (!userId) {
+      alert("Please log in to view your order");
+      navigate("/login");
+      return;
+    }
+
     fetchAllOrder();
   }, []);
 
@@ -38,111 +48,111 @@ export const OrderPage = () => {
   // ===============================
 
   return (
-    <div
-      className="bg-white shadow-md rounded-2xl p-6 mt-10"
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        flexDirection: "column",
-        marginBottom: "200px",
-      }}
-    >
-      <h2
-        className="text-2xl fw-bold text-center mb-4"
-        style={{ paddingTop: "40px" }}
-      >
-        Order List
-      </h2>
-
-      <table className="table table-bordered table-striped text-center align-middle">
-        <thead className="table-light">
-          <tr>
-            <th>Order ID</th>
-            <th>Customer</th>
-            <th>Total Amount</th>
-            <th>Status</th>
-            <th>Created At</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {currentOrders.map((o) => (
-            <tr key={o.id}>
-              <td className="fw-semibold">{o.id}</td>
-              <td>{o.userInfo.fullName}</td>
-              <td>{o.totalAmount}</td>
-              <td>
-                <span
-                  className={`badge rounded-pill px-3 py-2 text-capitalize ${
-                    o.status === "pending"
-                      ? "bg-warning text-dark"
-                      : o.status === "processing"
-                      ? "bg-info text-dark"
-                      : o.status === "completed"
-                      ? "bg-success"
-                      : o.status === "canceled"
-                      ? "bg-danger"
-                      : "bg-secondary"
-                  }`}
-                >
-                  {capitalize(o.status)}
-                </span>
-              </td>
-              <td>{new Date(o.createdAt).toLocaleString("vi-VN")}</td>
-              <td>
-                <Link
-                  to={`/order/${o.id}`}
-                  className="btn btn-outline-primary btn-sm"
-                >
-                  View Detail
-                </Link>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      {/* ========= PHÂN TRANG NÚT KIỂU BẠN GỬI ========= */}
-      {totalPages > 1 && (
+    <>
+      {userId && (
         <div
-          className="pagination-container"
+          className="bg-white shadow-md rounded-2xl p-6 mt-10"
           style={{
             display: "flex",
             justifyContent: "center",
-            alignItems: "center",
-            gap: "10px",
-            marginTop: "30px",
+            flexDirection: "column",
+            marginBottom: "200px",
           }}
         >
-          <button
-            className="btn btn-light"
-            disabled={currentPage === 1}
-            onClick={() => handlePageChange(currentPage - 1)}
+          <h2
+            className="text-2xl fw-bold text-center mb-4"
+            style={{ paddingTop: "40px" }}
           >
-            «
-          </button>
+            Order List
+          </h2>
 
-          {[...Array(totalPages)].map((_, index) => (
-            <button
-              key={index}
-              className={`btn ${
-                currentPage === index + 1 ? "btn-primary" : "btn-light"
-              }`}
-              onClick={() => handlePageChange(index + 1)}
+          <table className="table table-bordered table-striped text-center align-middle">
+            <thead className="table-light">
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {currentOrders.map((o) => (
+                <tr key={o.id}>
+                  <td className="fw-semibold">{o.id}</td>
+                  <td>{o.userInfo.fullName}</td>
+                  <td>{o.totalAmount}</td>
+                  <td>
+                    <span
+                      className={`badge rounded-pill px-3 py-2 text-capitalize`}
+                      style={{
+                        backgroundColor:
+                          o.status === "completed" ? "#e8f5e9" :
+                            o.status === "pending" ? "#fff3e0" :
+                              o.status === "processing" ? "#e3f2fd" :
+                                o.status === "cancelled" ? "#ffebee" : "#ffffff"
+                      }}
+                    >
+                      {capitalize(o.status)}
+                    </span>
+                  </td>
+                  <td>{new Date(o.createdAt).toLocaleString("vi-VN")}</td>
+                  <td>
+                    <Link
+                      to={`/order/${o.id}`}
+                      className="btn btn-outline-primary btn-sm"
+                    >
+                      View Detail
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {/* ========= PHÂN TRANG NÚT KIỂU BẠN GỬI ========= */}
+          {totalPages > 1 && (
+            <div
+              className="pagination-container"
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "10px",
+                marginTop: "30px",
+              }}
             >
-              {index + 1}
-            </button>
-          ))}
+              <button
+                className="btn btn-light"
+                disabled={currentPage === 1}
+                onClick={() => handlePageChange(currentPage - 1)}
+              >
+                «
+              </button>
 
-          <button
-            className="btn btn-light"
-            disabled={currentPage === totalPages}
-            onClick={() => handlePageChange(currentPage + 1)}
-          >
-            »
-          </button>
+              {[...Array(totalPages)].map((_, index) => (
+                <button
+                  key={index}
+                  className={`btn ${currentPage === index + 1 ? "btn-primary" : "btn-light"
+                    }`}
+                  onClick={() => handlePageChange(index + 1)}
+                >
+                  {index + 1}
+                </button>
+              ))}
+
+              <button
+                className="btn btn-light"
+                disabled={currentPage === totalPages}
+                onClick={() => handlePageChange(currentPage + 1)}
+              >
+                »
+              </button>
+            </div>
+          )}
         </div>
       )}
-    </div>
+    </>
   );
 };
