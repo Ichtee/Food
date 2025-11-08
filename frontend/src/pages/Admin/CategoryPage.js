@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 export const CategoryPage = () => {
   const [categories, setCategories] = useState([]);
   const [formData, setFormData] = useState({ id: "", name: "", description: "" });
   const [isEditing, setIsEditing] = useState(false);
+  const userId = localStorage.getItem("userId");
+  const userRole = localStorage.getItem("userRole");
+  const navigate = useNavigate();
 
   // Lấy dữ liệu categories từ backend
   const loadCategories = async () => {
@@ -13,6 +17,12 @@ export const CategoryPage = () => {
   };
 
   useEffect(() => {
+    if (!userId && !(userRole === "admin")) {
+      alert("Please login with admin account");
+      navigate("/login");
+      return;
+    }
+
     loadCategories();
   }, []);
 
@@ -69,93 +79,95 @@ export const CategoryPage = () => {
 
   return (
     <>
-      <div className="shopping-checkout-section ptb-100" style={{ paddingTop: "100px" }}>
-        <div className="container">
-          <div className="row">
-            {/* Cột form bên trái */}
-            <div className="col-lg-4 col-md-6">
-              <div className="checkout-form-row">
-                <h3 className="heading-medium">
-                  {isEditing ? "Cập nhật danh mục" : "Thêm danh mục mới"}
-                </h3>
-                <div className="form-group">
-                  <input
-                    type="text"
-                    className="form-controllar"
-                    name="name"
-                    placeholder="Tên danh mục"
-                    value={formData.name}
-                    onChange={handleChange}
-                  />
-                </div>
-                <div className="form-group">
-                  <textarea
-                    className="form-controllar"
-                    name="description"
-                    placeholder="Mô tả"
-                    value={formData.description}
-                    onChange={handleChange}
-                  ></textarea>
-                </div>
-                <div className="text-center">
-                  <button className="btn btn-default" onClick={handleSubmit}>
-                    {isEditing ? "Cập nhật" : "Thêm mới"}
-                  </button>
+      {(userId && (userRole === "admin")) && (
+        <div className="shopping-checkout-section ptb-100" style={{ paddingTop: "100px" }}>
+          <div className="container">
+            <div className="row">
+              {/* Cột form bên trái */}
+              <div className="col-lg-4 col-md-6">
+                <div className="checkout-form-row">
+                  <h3 className="heading-medium">
+                    {isEditing ? "Cập nhật danh mục" : "Thêm danh mục mới"}
+                  </h3>
+                  <div className="form-group">
+                    <input
+                      type="text"
+                      className="form-controllar"
+                      name="name"
+                      placeholder="Tên danh mục"
+                      value={formData.name}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <textarea
+                      className="form-controllar"
+                      name="description"
+                      placeholder="Mô tả"
+                      value={formData.description}
+                      onChange={handleChange}
+                    ></textarea>
+                  </div>
+                  <div className="text-center">
+                    <button className="btn btn-default" onClick={handleSubmit}>
+                      {isEditing ? "Cập nhật" : "Thêm mới"}
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Cột bảng danh sách bên phải */}
-            <div className="col-lg-8 col-md-6">
-              <div className="cart-total-area" style={{ backgroundColor: "white", padding: "20px" }}>
-                <h3 className="heading-medium">Danh sách danh mục</h3>
-                <div className="table-responsive">
-                  <table className="shop-table table">
-                    <thead>
-                      <tr>
-                        <th style={{ width: "10%" }}>ID</th>
-                        <th style={{ width: "30%" }}>Tên danh mục</th>
-                        <th style={{ width: "40%" }}>Mô tả</th>
-                        <th style={{ width: "20%" }}>Hành động</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {categories.map((cat) => (
-                        <tr key={cat.id}>
-                          <td>{cat.id}</td>
-                          <td>{cat.name}</td>
-                          <td>{cat.description}</td>
-                          <td>
-                            <button
-                              className="btn btn-sm btn-warning me-2"
-                              onClick={() => handleEdit(cat)}
-                            >
-                              Sửa
-                            </button>
-                            <button
-                              className="btn btn-sm btn-danger"
-                              onClick={() => handleDelete(cat.id)}
-                            >
-                              Xoá
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
-                      {categories.length === 0 && (
+              {/* Cột bảng danh sách bên phải */}
+              <div className="col-lg-8 col-md-6">
+                <div className="cart-total-area" style={{ backgroundColor: "white", padding: "20px" }}>
+                  <h3 className="heading-medium">Danh sách danh mục</h3>
+                  <div className="table-responsive">
+                    <table className="shop-table table">
+                      <thead>
                         <tr>
-                          <td colSpan="4" className="text-center">
-                            Chưa có danh mục nào.
-                          </td>
+                          <th style={{ width: "10%" }}>ID</th>
+                          <th style={{ width: "30%" }}>Tên danh mục</th>
+                          <th style={{ width: "40%" }}>Mô tả</th>
+                          <th style={{ width: "20%" }}>Hành động</th>
                         </tr>
-                      )}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {categories.map((cat) => (
+                          <tr key={cat.id}>
+                            <td>{cat.id}</td>
+                            <td>{cat.name}</td>
+                            <td>{cat.description}</td>
+                            <td>
+                              <button
+                                className="btn btn-sm btn-warning me-2"
+                                onClick={() => handleEdit(cat)}
+                              >
+                                Sửa
+                              </button>
+                              <button
+                                className="btn btn-sm btn-danger"
+                                onClick={() => handleDelete(cat.id)}
+                              >
+                                Xoá
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                        {categories.length === 0 && (
+                          <tr>
+                            <td colSpan="4" className="text-center">
+                              Chưa có danh mục nào.
+                            </td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div> 
+      )}
     </>
   );
 };

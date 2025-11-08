@@ -15,7 +15,6 @@ import { ProductPage } from "./pages/Admin/ProductPage";
 import Profile from "./pages/Auth/Profile";
 import Login from "./pages/Auth/Login";
 import Register from "./pages/Auth/Register";
-import ForgotPassword from "./pages/Auth/ForgotPassword";
 import ChangePassword from "./pages/Auth/ChangePassword";
 import { AboutPage } from "./pages/About/AboutPage";
 import { ContactPage } from "./pages/Contact/ContactPage";
@@ -61,7 +60,6 @@ function App() {
             {/* Auth */}
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/change-password" element={<ChangePassword />} />
 
             <Route path="*" element={<Error404Page />} />

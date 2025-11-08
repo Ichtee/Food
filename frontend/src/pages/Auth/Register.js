@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import {Alert } from 'react-bootstrap'
 import axios from "axios";
 
 const API = "http://localhost:5000/users";
@@ -16,6 +17,7 @@ export default function Register() {
     gender: "Male",
   });
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -29,8 +31,8 @@ export default function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setSuccess("");
 
-    // Validation
     if (!formData.fullName || !formData.email || !formData.password || !formData.confirmPassword) {
       setError("Please fill in all required fields");
       return;
@@ -55,7 +57,6 @@ export default function Register() {
     setLoading(true);
 
     try {
-      // Check if email already exists
       const checkEmail = await axios.get(`${API}?email=${formData.email}`);
       if (checkEmail.data.length > 0) {
         setError("This email has already been registered");
@@ -63,7 +64,6 @@ export default function Register() {
         return;
       }
 
-      // Create new user
       const newUser = {
         id: `u${Date.now()}`,
         fullName: formData.fullName,
@@ -81,8 +81,10 @@ export default function Register() {
 
       await axios.post(API, newUser);
 
-      alert("Registration successful! Please log in");
-      navigate("/login");
+      setSuccess("Registration successful! Redirecting to login...");
+      setTimeout(() => {
+        navigate("/login");
+      }, 2000);
     } catch (error) {
       console.error("Registration error:", error);
       setError("An error occurred. Please try again!");
@@ -105,7 +107,6 @@ export default function Register() {
         padding: "40px 20px",
       }}
     >
-      {/* Dark overlay */}
       <div
         style={{
           position: "absolute",
@@ -134,7 +135,6 @@ export default function Register() {
             boxShadow: "0 10px 30px rgba(0, 0, 0, 0.3)",
           }}
         >
-          {/* Logo */}
           <div style={{ textAlign: "center", marginBottom: "30px" }}>
             <div
               style={{
@@ -167,7 +167,6 @@ export default function Register() {
             </p>
           </div>
 
-          {/* Error display */}
           {error && (
             <div
               style={{
@@ -177,17 +176,21 @@ export default function Register() {
                 borderRadius: "8px",
                 marginBottom: "20px",
                 textAlign: "center",
-                border: "1px solid #fcc", // ✅ fixed here
+                border: "1px solid #fcc",
               }}
             >
               {error}
             </div>
           )}
 
-          {/* Register form */}
+          {success && (
+            <Alert variant="success" className="text-center">
+              {success}
+            </Alert>
+          )}
+
           <form onSubmit={handleSubmit}>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "15px" }}>
-              {/* Full name */}
               <div style={{ gridColumn: "1 / -1" }}>
                 <label
                   style={{
@@ -221,7 +224,6 @@ export default function Register() {
                 />
               </div>
 
-              {/* Email */}
               <div style={{ gridColumn: "1 / -1" }}>
                 <label
                   style={{
@@ -255,7 +257,6 @@ export default function Register() {
                 />
               </div>
 
-              {/* Password */}
               <div>
                 <label
                   style={{
@@ -289,7 +290,6 @@ export default function Register() {
                 />
               </div>
 
-              {/* Confirm password */}
               <div>
                 <label
                   style={{
@@ -323,7 +323,6 @@ export default function Register() {
                 />
               </div>
 
-              {/* Phone */}
               <div>
                 <label
                   style={{
@@ -356,7 +355,6 @@ export default function Register() {
                 />
               </div>
 
-              {/* Date of birth */}
               <div>
                 <label
                   style={{
@@ -388,7 +386,6 @@ export default function Register() {
                 />
               </div>
 
-              {/* Gender */}
               <div style={{ gridColumn: "1 / -1" }}>
                 <label
                   style={{
@@ -424,7 +421,6 @@ export default function Register() {
                 </select>
               </div>
 
-              {/* Address */}
               <div style={{ gridColumn: "1 / -1" }}>
                 <label
                   style={{
@@ -459,7 +455,6 @@ export default function Register() {
               </div>
             </div>
 
-            {/* Submit button */}
             <button
               type="submit"
               disabled={loading}
